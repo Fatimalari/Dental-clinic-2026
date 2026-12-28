@@ -71,6 +71,13 @@ h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -.018em; }
 @keyframes text-rise { from { opacity: 0; transform: translateY(48px); } }
 @keyframes text-rise-now { from { opacity: 0; transform: translateY(48px); } }
 
+/* Section text rises the same way as it scrolls into view. script.js adds and removes both classes. */
+.is-waiting { opacity: 0 !important; }
+.rise-line { display: block; overflow: hidden; padding: 0 .08em .15em; margin: 0 -.08em -.15em; white-space: nowrap; }
+.rise-line > span { display: block; }
+:has(> .rise-line) { display: flow-root; }
+@media print { .is-waiting { opacity: 1 !important; } }
+
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; gap: 14px;

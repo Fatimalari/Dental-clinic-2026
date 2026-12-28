@@ -3,7 +3,10 @@ const intro = document.querySelector('.intro');
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const heroReady = document.querySelector('.hero-img').decode().catch(() => {});
 
-Promise.all([wait(1900), Promise.race([heroReady, wait(4000)])]).then(() => intro.classList.add('is-done'));
+Promise.all([wait(1900), Promise.race([heroReady, wait(4000)])]).then(() => {
+  intro.classList.add('is-done');
+  setTimeout(watchText, 450);
+});
 
 // Hero photo: opens to full screen as it reaches the top, and the header turns see-through while it sits over the photo.
 // The photo eases towards the scroll position instead of jumping with each tick of the wheel.
@@ -49,6 +52,97 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { glide = null; onScroll(); });
 onScroll();
+
+// Section text: the same motion as the hero. Headings rise line by line, then the text and buttons follow, once, as they scroll into view.
+const EASE = 'cubic-bezier(.2, .7, .2, 1)';
+const GAP = 100; // ms between one line or block and the next
+const textBlocks = document.querySelectorAll(`
+  main h2, .studio-info > *, .stats > div, .split > div > *, .caption, .panel, .process-head p, .steps li,
+  .reviews-head p, .review-card, .faq-call > *, .faq-list details, .cta-actions > *,
+  .signup > *, .footer-links > div, .footer-bottom > *`);
+const waiting = new Map(); // the element being watched -> the parts that rise together
+let nextStart = 0;
+
+if (!calm.matches) {
+  for (const el of textBlocks) {
+    const parts = el.matches('.steps li, .review-card') ? [...el.children] : el.matches('.panel') ? [...el.querySelectorAll('h3, p')] : [el];
+    parts.forEach((part) => part.classList.add('is-waiting'));
+    waiting.set(parts[0], parts);
+  }
+}
+
+function watchText() {
+  const show = (entries, observer) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      const now = performance.now();
+      const start = Math.min(Math.max(nextStart, now), now + 600);
+      const parts = waiting.get(target);
+      parts.forEach((part) => part.classList.remove('is-waiting'));
+      const count = target.matches('main h2') ? riseLines(target, start - now) : riseBlock(parts, start - now);
+      nextStart = start + count * GAP;
+    }
+  };
+  const inPage = new IntersectionObserver(show, { rootMargin: '0px 0px -12%' });
+  const inFooter = new IntersectionObserver(show); // the page ends here, so nothing scrolls further up
+  for (const el of waiting.keys()) (el.closest('.footer') ? inFooter : inPage).observe(el);
+}
+
+function riseBlock(parts, delay) {
+  for (const part of parts) {
+    part.animate({ opacity: [0, getComputedStyle(part).opacity], transform: ['translateY(48px)', 'none'] }, { duration: 950, delay, easing: EASE, fill: 'backwards' });
+  }
+  return 1;
+}
+
+// Wraps each line, as it falls on this screen, in a mask it can rise from. The heading's own markup comes back at the end.
+function riseLines(heading, delay) {
+  const original = [...heading.childNodes];
+  const lines = [];
+  const halfLine = parseFloat(getComputedStyle(heading).fontSize) / 2;
+  let lastMiddle = -Infinity;
+
+  const add = (piece, rect, em) => {
+    const middle = (rect.top + rect.bottom) / 2;
+    if (middle - lastMiddle > halfLine) lines.push([]);
+    lastMiddle = middle;
+    lines.at(-1).push({ piece, em });
+  };
+  const read = (node, em) => {
+    if (node.nodeName === 'IMG') add(node.cloneNode(), node.getBoundingClientRect(), em);
+    else if (node.nodeName !== '#text') node.childNodes.forEach((child) => read(child, em || node.nodeName === 'EM'));
+    else {
+      for (const word of node.data.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        add(word[0], range.getBoundingClientRect(), em);
+      }
+    }
+  };
+  original.forEach((node) => read(node, false));
+
+  const rows = lines.map((line) => {
+    const mask = document.createElement('span');
+    const row = document.createElement('span');
+    mask.className = 'rise-line';
+    line.forEach(({ piece, em }, i) => {
+      if (i) row.append(em && line[i - 1].em ? '' : ' ');
+      if (!em) return row.append(piece);
+      if (!i || !line[i - 1].em) row.append(document.createElement('em'));
+      else row.lastElementChild.append(' ');
+      row.lastElementChild.append(piece);
+    });
+    mask.append(row);
+    return mask;
+  });
+  heading.replaceChildren(...rows.flatMap((row) => [row, ' ']));
+
+  const moves = rows.map((mask, i) => mask.firstChild.animate({ transform: ['translateY(115%)', 'none'] }, { duration: 950, delay: delay + i * GAP, easing: EASE, fill: 'backwards' }));
+  moves.at(-1).finished.finally(() => heading.replaceChildren(...original));
+  return rows.length;
+}
 
 // Full-screen menu. The dialog element handles Escape and keeps keyboard focus inside.
 const menu = document.querySelector('.menu');
