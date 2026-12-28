@@ -61,7 +61,6 @@ const textBlocks = document.querySelectorAll(`
   .reviews-head p, .review-card, .faq-call > *, .faq-list details, .cta-actions > *,
   .signup > *, .footer-links > div, .footer-bottom > *`);
 const waiting = new Map(); // the element being watched -> the parts that rise together
-let nextStart = 0;
 
 if (!calm.matches) {
   for (const el of textBlocks) {
@@ -72,20 +71,23 @@ if (!calm.matches) {
 }
 
 function watchText() {
-  const show = (entries, observer) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      const now = performance.now();
-      const start = Math.min(Math.max(nextStart, now), now + 600);
-      const parts = waiting.get(target);
-      parts.forEach((part) => part.classList.remove('is-waiting'));
-      const count = target.matches('main h2') ? riseLines(target, start - now) : riseBlock(parts, start - now);
-      nextStart = start + count * GAP;
-    }
+  const watch = (rootMargin) => {
+    let nextStart = 0;
+    return new IntersectionObserver((entries, observer) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        const now = performance.now();
+        const start = Math.min(Math.max(nextStart, now), now + 600);
+        const parts = waiting.get(target);
+        parts.forEach((part) => part.classList.remove('is-waiting'));
+        const count = target.matches('main h2') ? riseLines(target, start - now) : riseBlock(parts, start - now);
+        nextStart = start + count * GAP;
+      }
+    }, { rootMargin });
   };
-  const inPage = new IntersectionObserver(show, { rootMargin: '0px 0px -12%' });
-  const inFooter = new IntersectionObserver(show); // the page ends here, so nothing scrolls further up
+  const inPage = watch('0px 0px -12%');
+  const inFooter = watch('0px'); // the page ends here, so nothing scrolls further up
   for (const el of waiting.keys()) (el.closest('.footer') ? inFooter : inPage).observe(el);
 }
 
