@@ -1,0 +1,13 @@
+/* Version B of the studio section: one wide photo with the text in its corner. */
+.studio { background: #fff; text-align: left; }
+.statement { max-width: 17em; margin: 0 0 clamp(32px, 4vw, 72px); font-size: clamp(32px, 4.3vw, 78px); line-height: 1.12; letter-spacing: -.035em; }
+.studio-photo { position: relative; }
+.studio-photo img { height: clamp(380px, 46vw, 860px); }
+.studio-info { position: absolute; right: 0; bottom: 0; align-items: flex-start; gap: 22px; width: min(36%, 520px); min-width: 380px; margin: 0; padding: clamp(24px, 2.6vw, 48px) 0 0 clamp(24px, 2.6vw, 48px); background: #fff; }
+.studio .btn-line { border-color: #dcdad7; }
+.stats { border-color: var(--line); }
+
+@media (max-width: 760px) {
+  .studio-photo img { height: 90vw; }
+  .studio-info { position: static; width: auto; min-width: 0; padding: 24px 0 0; }
+}
