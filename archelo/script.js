@@ -51,6 +51,16 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { glide = null; onScroll(); });
 onScroll();
 
+// Menu bar: slides away on the way down and comes back on the way up. Moves under 6px are ignored, so it never flickers.
+let lastY = scrollY;
+
+addEventListener('scroll', () => {
+  const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)); // ignores the bounce at either end
+  if (y > header.offsetHeight && Math.abs(y - lastY) < 6) return;
+  header.classList.toggle('is-hidden', y > header.offsetHeight && y > lastY);
+  lastY = y;
+}, { passive: true });
+
 // Parallax: each photo slides up inside its frame between entering and leaving the screen, easing like the hero photo.
 const drifts = [...document.querySelectorAll('.photo, .review-photo, .studio-frame, .cta')].map((frame) => ({ frame, imgs: frame.querySelectorAll('img'), at: null }));
 let driftTime = 0;
