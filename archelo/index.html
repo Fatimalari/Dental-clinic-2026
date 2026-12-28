@@ -10,6 +10,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .8l2.1 4.7 5.1.5-3.8 3.4 1.1 5L8 11.8l-4.5 2.6 1.1-5L.8 6l5.1-.5z"/></symbol>
   <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +30,7 @@
         <a href="#projects">Featured projects</a>
         <a href="#services">Our expertise</a>
         <a href="#process">Our process</a>
+        <a href="#reviews">Reviews</a>
         <a class="small-only" href="#process">Start a project</a>
       </div>
     </div>
@@ -147,6 +149,53 @@
       <li><span class="num" aria-hidden="true">03</span><h3>Develop &amp; detail</h3><p>Drawings, materials and approvals, coordinated with engineers and consultants.</p></li>
       <li><span class="num" aria-hidden="true">04</span><h3>Build &amp; handover</h3><p>We stay on site through construction until the last detail is right.</p></li>
     </ol>
+  </section>
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="reviews-head">
+        <h2 id="reviews-title">Words from the people we build for.</h2>
+        <p>4.9 average rating from 120+ clients</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-photo">
+          <img class="is-on" src="images/review-atrium.webp" width="960" height="1270" loading="lazy" alt="Plant-filled workplace with timber floors">
+          <img src="images/review-halden.webp" width="960" height="1270" loading="lazy" alt="Pale stone building against a clear sky" aria-hidden="true">
+          <img src="images/review-lumen.webp" width="960" height="1270" loading="lazy" alt="Facade of amber glass seen from below" aria-hidden="true">
+          <img src="images/review-house.webp" width="960" height="1270" loading="lazy" alt="House at dusk with warm light in the windows" aria-hidden="true">
+          <span class="tag">Featured project</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stack" aria-live="polite">
+            <figure class="review is-on">
+              <div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+              <blockquote>“They asked how we work before they drew a single line. The new office is calmer, brighter and people actually want to be in it.”</blockquote>
+              <figcaption><img src="images/review-atrium.webp" width="56" height="56" loading="lazy" alt=""><span><strong>Jonas Lindqvist</strong>Director, Atrium Workplace</span></figcaption>
+            </figure>
+            <figure class="review" aria-hidden="true">
+              <div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+              <blockquote>“The market feels like it has always belonged here. Traders, visitors and neighbours all tell us the same thing.”</blockquote>
+              <figcaption><img src="images/review-halden.webp" width="56" height="56" loading="lazy" alt=""><span><strong>Amara Okafor</strong>Project lead, Halden Market Hall</span></figcaption>
+            </figure>
+            <figure class="review" aria-hidden="true">
+              <div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+              <blockquote>“Clear process, honest advice and drawings the contractors loved. We have already started our second project with them.”</blockquote>
+              <figcaption><img src="images/review-lumen.webp" width="56" height="56" loading="lazy" alt=""><span><strong>Elena Rossi</strong>Founder, Lumen Hotels</span></figcaption>
+            </figure>
+            <figure class="review" aria-hidden="true">
+              <div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+              <blockquote>“They walked the plot with us at sunrise and again at dusk. Every room in the house now gets the light we hoped for.”</blockquote>
+              <figcaption><img src="images/review-house.webp" width="56" height="56" loading="lazy" alt=""><span><strong>Daniel Mercer</strong>Private homeowner</span></figcaption>
+            </figure>
+          </div>
+          <div class="review-nav">
+            <span class="review-count">01 / 04</span>
+            <span class="review-bar" aria-hidden="true"><span></span></span>
+            <button type="button" data-step="-1" aria-label="Previous review"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" data-step="1" aria-label="Next review"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 <script src="script.js"></script>
