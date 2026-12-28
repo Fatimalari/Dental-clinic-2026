@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archelo | Architecture studio</title>
+<meta name="description" content="Archelo is an independent practice shaping homes, workplaces and public places, from the first sketch to the final key handover.">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header wrap" id="top">
+  <a class="logo" href="#top" aria-label="Archelo, home">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 27V14a12 12 0 0 1 24 0v13"/><path d="M7 27V14a7 7 0 0 1 14 0v13"/><path d="M11.5 27V14.5a2.5 2.5 0 0 1 5 0V27" stroke="var(--brown)"/></svg>
+    Archelo
+  </a>
+  <nav class="nav" aria-label="Main">
+    <div class="menu">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+      </button>
+      <div class="menu-panel" id="menu-panel" hidden>
+        <a href="#studio">The studio</a>
+        <a href="#projects">Featured projects</a>
+        <a href="#process">Our process</a>
+        <a class="small-only" href="#process">Start a project</a>
+      </div>
+    </div>
+    <a href="#studio">About</a>
+    <a href="#process">Services</a>
+    <a href="#projects">Case Studies</a>
+    <a href="#process">Contact</a>
+  </nav>
+  <a class="btn btn-dark header-cta" href="#process">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-top wrap">
+      <h1 id="hero-title">We design spaces<br> that hold light <em>&amp;<br> outlast trends</em></h1>
+      <div class="hero-side">
+        <p>Archelo is an independent practice shaping homes, workplaces and public places — from the first sketch to the final key handover.</p>
+        <a class="btn btn-dark" href="#process">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+    <picture>
+      <source media="(max-width: 700px)" srcset="images/hero-small.webp">
+      <img class="hero-img" src="images/hero.webp" width="2400" height="1300" fetchpriority="high" alt="Modern two-storey house at dusk with warm light glowing from its windows">
+    </picture>
+  </section>
+
+  <section class="studio wrap" id="studio" aria-labelledby="studio-title">
+    <h2 class="statement" id="studio-title">We believe architecture should feel <em>quiet, honest and deeply human</em> — buildings that respond to their site, their climate and the people who live inside them.</h2>
+    <div class="split">
+      <img src="images/studio.webp" width="1300" height="1180" loading="lazy" alt="Calm living room with a pale sofa, two framed prints and house plants">
+      <div class="studio-info">
+        <p>For over a decade we have worked across residential, commercial and civic projects. Every brief starts the same way: by listening carefully, walking the site and understanding how light moves through it.</p>
+        <a class="btn btn-line" href="#process">About the studio <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <dl class="stats">
+          <div><dt>Years of practice</dt><dd>12<em>+</em></dd></div>
+          <div><dt>Projects delivered</dt><dd>140<em>+</em></dd></div>
+          <div><dt>Design awards</dt><dd>18</dd></div>
+          <div><dt>Clients who return</dt><dd>96<em>%</em></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="split projects-head">
+        <h2 id="projects-title">Featured projects</h2>
+        <div>
+          <p>For over a decade we have worked across residential, commercial and civic projects. Every brief starts the same way: by listening carefully, walking the site and understanding how light moves through it.</p>
+          <a class="btn btn-light" href="#project-list">View all projects <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        </div>
+      </div>
+      <div class="grid" id="project-list">
+        <article class="project wide">
+          <div class="photo"><img src="images/atrium-workplace.webp" width="2200" height="1000" loading="lazy" alt="Bright workplace with timber floors, green chairs and tall plants"><span class="tag">Workplace</span></div>
+          <div class="caption"><h3>Atrium Workplace</h3><p>Copenhagen&ensp;·&ensp;2024</p></div>
+        </article>
+        <article class="project">
+          <div class="photo"><img src="images/halden-market-hall.webp" width="1300" height="1080" loading="lazy" alt="Pale cantilevered building against a clear sky"><span class="tag">Public</span></div>
+          <div class="caption"><h3>Halden Market Hall</h3><p>Riverside&ensp;·&ensp;2023</p></div>
+        </article>
+        <article class="project">
+          <div class="photo"><img src="images/lumen-hotel.webp" width="1300" height="1080" loading="lazy" alt="Looking up between two facades of amber glass"><span class="tag">Hospitality</span></div>
+          <div class="caption"><h3>Lumen Hotel</h3><p>Coastline&ensp;·&ensp;2024</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process wrap" id="process" aria-labelledby="process-title">
+    <div class="process-head">
+      <h2 id="process-title">From first sketch to final handover.</h2>
+      <p>One team, one point of contact and a clear process — so you always know what happens next.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">01</span><h3>Listen &amp; brief</h3><p>We visit the site, learn how you live or work, and agree scope, budget and timeline.</p></li>
+      <li><span class="num" aria-hidden="true">02</span><h3>Concept design</h3><p>Sketches, massing models and mood boards that test ideas before anything is fixed.</p></li>
+      <li><span class="num" aria-hidden="true">03</span><h3>Develop &amp; detail</h3><p>Drawings, materials and approvals, coordinated with engineers and consultants.</p></li>
+      <li><span class="num" aria-hidden="true">04</span><h3>Build &amp; handover</h3><p>We stay on site through construction until the last detail is right.</p></li>
+    </ol>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
