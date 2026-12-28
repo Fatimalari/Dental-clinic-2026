@@ -46,12 +46,30 @@ h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -.018em; }
 .intro path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw .95s cubic-bezier(.5, 0, .2, 1) forwards; }
 .intro path:nth-child(2) { animation-delay: .16s; }
 .intro path:nth-child(3) { animation-delay: .32s; }
-.intro p { display: flex; overflow: hidden; font-size: clamp(38px, 4vw, 76px); line-height: 1.2; letter-spacing: -.045em; }
+.intro p { display: flex; overflow: hidden; padding-inline: .08em; font-size: clamp(38px, 4vw, 76px); line-height: 1.2; letter-spacing: -.045em; }
 .intro b { font-weight: 500; transform: translateY(105%); animation: intro-rise .7s calc(.6s + var(--i) * .045s) cubic-bezier(.2, .7, .2, 1) forwards; }
 @keyframes intro-draw { to { stroke-dashoffset: 0; } }
 @keyframes intro-rise { to { transform: none; } }
 @keyframes intro-lift { to { transform: translateY(-100%); visibility: hidden; } }
 @keyframes intro-lift-now { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* Hero text rises as the preloader lifts. It follows the same two routes: script.js, or 5s without it. */
+.line { display: block; overflow: hidden; padding: 0 .08em .12em 0; margin-bottom: -.12em; }
+.line > span { display: block; }
+.line > span, .hero-side > * { animation: .95s calc(5.45s + var(--n, 0) * .1s) cubic-bezier(.2, .7, .2, 1) backwards; }
+.line > span { animation-name: line-rise; }
+.hero-side > * { animation-name: text-rise; }
+.is-done ~ main .line > span, .is-done ~ main .hero-side > * { animation-delay: calc(.45s + var(--n, 0) * .1s); }
+.is-done ~ main .line > span { animation-name: line-rise-now; }
+.is-done ~ main .hero-side > * { animation-name: text-rise-now; }
+.line:nth-child(2) { --n: 1; }
+.line:nth-child(3) { --n: 2; }
+.hero-side > * { --n: 3; }
+.hero-side > :last-child { --n: 4; }
+@keyframes line-rise { from { transform: translateY(112%); } }
+@keyframes line-rise-now { from { transform: translateY(112%); } }
+@keyframes text-rise { from { opacity: 0; transform: translateY(48px); } }
+@keyframes text-rise-now { from { opacity: 0; transform: translateY(48px); } }
 
 /* Buttons */
 .btn {
