@@ -250,7 +250,7 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 details[open] .plus::after { transform: none; }
 
 /* Call to action */
-.cta { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(460px, 42vw, 820px); padding-block: clamp(72px, 7vw, 130px); background: #6b4a1e; color: #fff; }
+.cta { position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; min-height: clamp(460px, 42vw, 820px); padding-block: clamp(72px, 7vw, 130px); background: #6b4a1e; color: #fff; }
 .cta > img { position: absolute; inset: 0; z-index: -2; height: 100%; object-position: 50% 0; filter: grayscale(1) brightness(1.55) contrast(1.15); }
 .cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #c98a2e; mix-blend-mode: multiply; }
 .cta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(20 18 17 / .12), rgb(20 18 17 / .3) 45%, rgb(20 18 17 / .68) 78%, var(--ink)); }
@@ -339,6 +339,10 @@ details[open] .plus::after { transform: none; }
   .menu nav { display: grid; grid-template: repeat(3, auto) / auto auto; grid-auto-flow: column; column-gap: 64px; }
   .menu nav a { font-size: 34px; }
   .menu-photos { display: none; }
+}
+/* Parallax: these photos are taller than their frames, and script.js slides them up inside as the page scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo img, .review-photo img, .cta > img { height: 118%; will-change: translate; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

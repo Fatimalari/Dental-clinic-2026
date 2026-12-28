@@ -53,6 +53,39 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { glide = null; onScroll(); });
 onScroll();
 
+// Parallax: each photo slides up inside its frame between entering and leaving the screen, easing like the hero photo.
+const drifts = [...document.querySelectorAll('.photo, .review-photo, .studio-frame, .cta')].map((frame) => ({ frame, imgs: frame.querySelectorAll('img'), at: null }));
+let driftTime = 0;
+let drifting = false;
+
+function drift(time) {
+  const step = 1 - Math.exp(-Math.max(0, Math.min(time - driftTime, 50)) / 110);
+  driftTime = time;
+  drifting = false;
+  const moves = drifts.map((d) => {
+    const { top, height } = d.frame.getBoundingClientRect();
+    const target = Math.max(0, Math.min(1, (innerHeight - top) / (innerHeight + height)));
+    const onScreen = top < innerHeight && top + height > 0;
+    d.at = d.at === null || !onScreen ? target : d.at + (target - d.at) * step;
+    if (Math.abs(target - d.at) < 0.0005) d.at = target;
+    if (d.at !== target) drifting = true;
+    return d.at * (d.imgs[0].offsetHeight - height);
+  });
+  drifts.forEach((d, i) => d.imgs.forEach((img) => { img.style.translate = `0 ${(-moves[i]).toFixed(2)}px`; }));
+  if (drifting) requestAnimationFrame(drift);
+}
+
+function startDrift() {
+  if (calm.matches || drifting) return;
+  drifting = true;
+  driftTime = performance.now();
+  requestAnimationFrame(drift);
+}
+
+addEventListener('scroll', startDrift, { passive: true });
+addEventListener('resize', startDrift);
+startDrift();
+
 // Section text: the same motion as the hero. Headings rise line by line, then the text and buttons follow, once, as they scroll into view.
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 const GAP = 100; // ms between one line or block and the next
