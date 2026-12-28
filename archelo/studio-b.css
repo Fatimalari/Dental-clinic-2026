@@ -11,7 +11,12 @@
 .studio .btn-line { border-color: #dcdad7; }
 .stats { border-color: var(--line); }
 
+@media (max-width: 1100px) {
+  .studio-frame { height: 52vw; }
+  .studio-info { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; width: auto; min-width: 0; padding: 28px 0 0; }
+  .studio-info .btn { justify-self: start; }
+}
 @media (max-width: 760px) {
   .studio-frame { height: 90vw; }
-  .studio-info { position: static; width: auto; min-width: 0; padding: 24px 0 0; }
+  .studio-info { grid-template-columns: 1fr; gap: 22px; padding-top: 24px; }
 }
