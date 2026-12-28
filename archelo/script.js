@@ -45,3 +45,18 @@ card.addEventListener('touchend', (e) => {
   const dy = e.changedTouches[0].clientY - touch.clientY;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showReview(dx < 0 ? 1 : -1);
 });
+
+// Newsletter: not connected to a mailing service yet, so it says so instead of pretending.
+const signup = document.querySelector('.signup');
+const note = document.getElementById('signup-note');
+
+signup.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = signup.elements.email;
+  const valid = email.value.trim() !== '' && email.validity.valid;
+  email.setAttribute('aria-invalid', !valid);
+  note.textContent = valid
+    ? 'Sign-up is not open yet. Email hello@archelo.studio and we will add you.'
+    : 'Please enter a valid email address, like you@studio.com.';
+  if (!valid) email.focus();
+});

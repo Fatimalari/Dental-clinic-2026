@@ -31,15 +31,16 @@
         <a href="#services">Our expertise</a>
         <a href="#process">Our process</a>
         <a href="#reviews">Reviews</a>
-        <a class="small-only" href="#process">Start a project</a>
+        <a href="#faq">Questions</a>
+        <a class="small-only" href="#contact">Start a project</a>
       </div>
     </div>
     <a href="#studio">About</a>
     <a href="#services">Services</a>
     <a href="#projects">Case Studies</a>
-    <a href="#process">Contact</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <a class="btn btn-dark header-cta" href="#process">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="btn btn-dark header-cta" href="#contact">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </header>
 
 <main id="main">
@@ -48,7 +49,7 @@
       <h1 id="hero-title">We design spaces<br> that hold light <em>&amp;<br> outlast trends</em></h1>
       <div class="hero-side">
         <p>Archelo is an independent practice shaping homes, workplaces and public places — from the first sketch to the final key handover.</p>
-        <a class="btn btn-dark" href="#process">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <a class="btn btn-dark" href="#contact">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
       </div>
     </div>
     <picture>
@@ -84,15 +85,15 @@
         </div>
       </div>
       <div class="grid" id="project-list">
-        <article class="project wide">
+        <article id="atrium-workplace" class="project wide">
           <div class="photo"><img src="images/atrium-workplace.webp" width="2200" height="1000" loading="lazy" alt="Bright workplace with timber floors, green chairs and tall plants"><span class="tag">Workplace</span></div>
           <div class="caption"><h3>Atrium Workplace</h3><p>Copenhagen&ensp;·&ensp;2024</p></div>
         </article>
-        <article class="project">
+        <article id="halden-market-hall" class="project">
           <div class="photo"><img src="images/halden-market-hall.webp" width="1300" height="1080" loading="lazy" alt="Pale cantilevered building against a clear sky"><span class="tag">Public</span></div>
           <div class="caption"><h3>Halden Market Hall</h3><p>Riverside&ensp;·&ensp;2023</p></div>
         </article>
-        <article class="project">
+        <article id="lumen-hotel" class="project">
           <div class="photo"><img src="images/lumen-hotel.webp" width="1300" height="1080" loading="lazy" alt="Looking up between two facades of amber glass"><span class="tag">Hospitality</span></div>
           <div class="caption"><h3>Lumen Hotel</h3><p>Coastline&ensp;·&ensp;2024</p></div>
         </article>
@@ -197,7 +198,120 @@
       </div>
     </div>
   </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <div class="faq-side">
+      <h2 id="faq-title">Questions, answered before you ask.</h2>
+      <div class="call-card">
+        <img src="images/faq.webp" width="1000" height="450" loading="lazy" alt="Meeting room with a long timber table beside a large window">
+        <h3>Still unsure about something?</h3>
+        <p>Book a free 30-minute call and talk your project through with one of our architects.</p>
+        <a class="btn btn-dark" href="mailto:hello@archelo.studio?subject=Book%20a%20call">Book a call <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+    <div class="faq-list">
+        <details name="faq">
+          <summary><h3>How much does an architecture project cost?</h3><span class="plus" aria-hidden="true"></span></summary>
+          <p>It depends on size, site and how much of the work you want us to handle. After the first visit we give you a written fee and a realistic build budget, so you can decide before anything is drawn.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>Do you handle planning permission and approvals?</h3><span class="plus" aria-hidden="true"></span></summary>
+          <p>Yes. We prepare the drawings and documents, submit them and answer questions from the authorities until a decision is made.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>Can you work on renovations, not just new builds?</h3><span class="plus" aria-hidden="true"></span></summary>
+          <p>Yes. Renovation and reuse is one of our four services. We start by surveying what is there and keep as much of it as we sensibly can.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>How long does a typical project take?</h3><span class="plus" aria-hidden="true"></span></summary>
+          <p>A small renovation can take a few months. A new home usually takes well over a year from first sketch to handover. You get a clear timeline once we agree the brief.</p>
+        </details>
+        <details name="faq">
+          <summary><h3>Do you work with clients outside Copenhagen?</h3><span class="plus" aria-hidden="true"></span></summary>
+          <p>Yes. We visit the site at the key stages, work with local engineers and contractors, and keep in touch by video call in between.</p>
+        </details>
+    </div>
+  </section>
+
+  <section class="cta" id="contact" aria-labelledby="cta-title">
+    <img src="images/cta.webp" width="2200" height="1200" loading="lazy" alt="">
+    <div class="wrap">
+      <h2 id="cta-title">Have a site, a sketch or just an idea? <em>Let’s build it.</em></h2>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="mailto:hello@archelo.studio?subject=New%20project">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <a class="btn btn-ghost" href="#projects">View our work <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <form class="signup" novalidate>
+        <h2>Stay close to the studio — new projects and notes, once a month.</h2>
+        <label for="email">Email address</label>
+        <div class="field">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@studio.com" aria-describedby="signup-note">
+          <button type="submit" aria-label="Subscribe"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <p id="signup-note" role="status">By subscribing you agree to our Privacy Policy.</p>
+      </form>
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#studio">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Case studies</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Work</h2>
+          <ul>
+            <li><a href="#projects">All projects</a></li>
+            <li><a href="#atrium-workplace">Atrium Workplace</a></li>
+            <li><a href="#halden-market-hall">Halden Market Hall</a></li>
+            <li><a href="#lumen-hotel">Lumen Hotel</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Services</h2>
+          <ul>
+            <li><a href="#services">Architectural Design</a></li>
+            <li><a href="#services">Interior Architecture</a></li>
+            <li><a href="#services">Urban &amp; Masterplanning</a></li>
+            <li><a href="#services">Renovation &amp; Reuse</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Studio</h2>
+          <ul>
+            <li><a href="#process">Our process</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#faq">Questions</a></li>
+            <li><a href="mailto:hello@archelo.studio?subject=Book%20a%20call">Book a call</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <address>
+        <span>Bredgade 24, 1260 Copenhagen</span>
+        <a href="mailto:hello@archelo.studio">hello@archelo.studio</a>
+        <a href="tel:+4531204890">+45 31 20 48 90</a>
+      </address>
+      <ul class="social">
+          <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.2"/><path d="M14 6h.01"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M6.8 9v4.5M6.8 6.6h.01M9.8 13.5V9M9.8 11c0-2.6 3.7-2.6 3.7 0v2.5"/></svg></a></li>
+          <li><a href="https://www.pinterest.com/" aria-label="Pinterest"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M8.6 16l1.7-7.4M7.7 10.8C6.500 8.300 8 6.200 10.300 6.200c2.300 0 3.400 1.700 2.800 3.800-.6 2.200-2.700 2.800-3.500 1.500"/></svg></a></li>
+          <li><a href="https://x.com/" aria-label="X"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 4.500l11 11M15.500 4.500l-11 11"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>
