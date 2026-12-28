@@ -109,7 +109,6 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 /* Expertise */
 .services { padding-block: clamp(56px, 4.6vw, 92px) clamp(24px, 2.4vw, 48px); }
 .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: clamp(32px, 4vw, 72px); }
-.services-head h2, .process-head h2, .reviews-head h2 { max-width: 15em; text-wrap: balance; }
 .services-head .btn { flex: none; }
 .panels { display: flex; gap: 12px; height: clamp(440px, 40vw, 760px); }
 .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--ink); color: #fff; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
@@ -129,7 +128,6 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 /* Projects */
 .projects { padding-block: clamp(56px, 4.6vw, 92px) clamp(56px, 4.2vw, 84px); background: var(--ink); color: #fff; }
 .projects-head { margin-bottom: 32px; }
-.projects-head h2 { max-width: 12em; text-wrap: balance; }
 .projects-head div { padding-top: clamp(0px, 1.6vw, 32px); }
 .projects-head p { margin-bottom: 26px; color: #e3e0dc; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 2vw, 40px) clamp(20px, 2vw, 40px); scroll-margin-top: 24px; }
@@ -183,9 +181,12 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
   .review-nav button:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
 }
 
+/* Section headings */
+.projects-head h2, .services-head h2, .process-head h2, .reviews-head h2, .faq h2 { font-size: clamp(27px, 2.7vw, 50px); }
+
 /* Questions */
 .faq { display: grid; grid-template-columns: 0.6fr 1fr; gap: clamp(32px, 3.6vw, 68px); padding-block: clamp(56px, 6vw, 110px); }
-.faq h2 { margin-bottom: clamp(24px, 2.4vw, 44px); text-wrap: balance; }
+.faq h2 { margin-bottom: clamp(20px, 2vw, 36px); }
 .faq-call p { max-width: 25em; margin: 8px 0 24px; color: var(--grey); }
 .faq h3 { font-size: clamp(19px, 1.6vw, 28px); line-height: 1.35; letter-spacing: -.025em; }
 .faq-list { interpolate-size: allow-keywords; }
