@@ -1,6 +1,6 @@
 /* Version B of the studio section: one wide photo with the text in its corner. */
 .studio { background: #fff; text-align: left; }
-.statement { max-width: 17em; margin: 0 0 clamp(32px, 4vw, 72px); font-size: clamp(32px, 4.3vw, 78px); line-height: 1.12; letter-spacing: -.035em; }
+.statement { max-width: 21em; margin: 0 0 clamp(32px, 4vw, 72px); font-size: clamp(32px, 4.3vw, 78px); line-height: 1.12; letter-spacing: -.035em; }
 .studio-photo { position: relative; }
 .studio-frame img { height: 100%; }
 @media (prefers-reduced-motion: no-preference) {
@@ -11,12 +11,7 @@
 .studio .btn-line { border-color: #dcdad7; }
 .stats { border-color: var(--line); }
 
-@media (max-width: 1100px) {
-  .studio-frame { height: 52vw; }
-  .studio-info { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; width: auto; min-width: 0; padding: 28px 0 0; }
-  .studio-info .btn { justify-self: start; }
-}
 @media (max-width: 760px) {
   .studio-frame { height: 90vw; }
-  .studio-info { grid-template-columns: 1fr; gap: 22px; padding-top: 24px; }
+  .studio-info { position: static; width: auto; min-width: 0; padding: 24px 0 0; }
 }
