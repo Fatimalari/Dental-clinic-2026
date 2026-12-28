@@ -1,17 +1,15 @@
-// Header menu: opens on click, closes on link, outside click or Escape.
-const button = document.querySelector('.menu-btn');
-const panel = document.getElementById('menu-panel');
+// Full-screen menu. The dialog element handles Escape and keeps keyboard focus inside.
+const menu = document.querySelector('.menu');
+const menuLinks = [...menu.querySelectorAll('nav a')];
+const menuPhotos = [...menu.querySelectorAll('.menu-photos img')];
 
-function setOpen(open) {
-  panel.hidden = !open;
-  button.setAttribute('aria-expanded', open);
-}
+document.querySelector('.menu-open').addEventListener('click', () => menu.showModal());
+menu.addEventListener('click', (e) => { if (e.target.closest('a, .menu-close')) menu.close(); });
 
-button.addEventListener('click', () => setOpen(panel.hidden));
-panel.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) setOpen(false); });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !panel.hidden) { setOpen(false); button.focus(); }
+menuLinks.forEach((link, n) => {
+  const showPhoto = () => menuPhotos.forEach((img, i) => img.classList.toggle('is-on', i === n));
+  link.addEventListener('pointerenter', showPhoto);
+  link.addEventListener('focus', showPhoto);
 });
 
 // Expertise: one panel is open at a time. A mouse opens it on hover, touch and keyboard on press.

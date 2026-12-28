@@ -16,33 +16,49 @@
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="header wrap" id="top">
+<header class="header" id="top">
   <a class="logo" href="#top" aria-label="Archelo, home">
     <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 27V14a12 12 0 0 1 24 0v13"/><path d="M7 27V14a7 7 0 0 1 14 0v13"/><path d="M11.5 27V14.5a2.5 2.5 0 0 1 5 0V27" stroke="var(--brown)"/></svg>
     Archelo
   </a>
-  <nav class="nav" aria-label="Main">
-    <div class="menu">
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-      </button>
-      <div class="menu-panel" id="menu-panel" hidden>
-        <a href="#studio">The studio</a>
-        <a href="#projects">Featured projects</a>
-        <a href="#services">Our expertise</a>
-        <a href="#process">Our process</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#faq">Questions</a>
-        <a class="small-only" href="#contact">Start a project</a>
-      </div>
-    </div>
-    <a href="#studio">About</a>
-    <a href="#services">Services</a>
-    <a href="#projects">Case Studies</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="btn btn-dark header-cta" href="#contact">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <div class="header-end">
+    <a class="btn btn-dark header-cta" href="#contact">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    <button class="menu-open" type="button" aria-haspopup="dialog">Menu <i aria-hidden="true"></i></button>
+  </div>
 </header>
+
+<dialog class="menu" aria-label="Menu">
+  <div class="menu-top">
+    <a class="logo" href="#top" aria-label="Archelo, home">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 27V14a12 12 0 0 1 24 0v13"/><path d="M7 27V14a7 7 0 0 1 14 0v13"/><path d="M11.5 27V14.5a2.5 2.5 0 0 1 5 0V27" stroke="var(--brown)"/></svg>
+      Archelo
+    </a>
+    <button class="menu-close" type="button">Close <i aria-hidden="true"></i></button>
+  </div>
+  <div class="menu-body">
+    <nav aria-label="Main">
+      <a href="#studio">Studio</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Expertise</a>
+      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="menu-photos">
+      <img class="is-on" src="images/menu-studio.webp" loading="lazy" alt="">
+      <img src="images/atrium-workplace.webp" loading="lazy" alt="">
+      <img src="images/expertise-interior.webp" loading="lazy" alt="">
+      <img src="images/expertise-architecture.webp" loading="lazy" alt="">
+      <img src="images/review-halden.webp" loading="lazy" alt="">
+      <img src="images/faq.webp" loading="lazy" alt="">
+    </div>
+  </div>
+  <div class="menu-end">
+    <span>Bredgade 24, 1260 Copenhagen</span>
+    <a href="mailto:hello@archelo.studio">hello@archelo.studio</a>
+    <a href="tel:+4531204890">+45 31 20 48 90</a>
+  </div>
+</dialog>
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
