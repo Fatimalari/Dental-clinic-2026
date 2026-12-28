@@ -14,6 +14,21 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !panel.hidden) { setOpen(false); button.focus(); }
 });
 
+// Expertise: one panel is open at a time. A mouse opens it on hover, touch and keyboard on press.
+const panels = [...document.querySelectorAll('.panel')];
+
+function openPanel(target) {
+  for (const el of panels) {
+    el.classList.toggle('is-open', el === target);
+    el.querySelector('button').setAttribute('aria-expanded', el === target);
+  }
+}
+
+for (const el of panels) {
+  el.addEventListener('click', () => openPanel(el));
+  el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openPanel(el); });
+}
+
 // Reviews: arrows or a sideways swipe move between them, looping at the ends.
 const card = document.querySelector('.review-card');
 const reviews = [...card.querySelectorAll('.review')];
