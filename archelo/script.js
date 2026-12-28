@@ -8,7 +8,7 @@ Promise.all([wait(1900), Promise.race([heroReady, wait(4000)])]).then(() => {
   setTimeout(watchText, 450);
 });
 
-// Hero photo: opens to full screen as it reaches the top, and the header turns see-through while it sits over the photo.
+// Hero photo: drifts gently inside its frame as it rises to fill the screen, and the header turns see-through while it sits over the photo.
 // The photo eases towards the scroll position instead of jumping with each tick of the wheel.
 const header = document.querySelector('.header');
 const stage = document.querySelector('.hero-stage');
@@ -30,9 +30,7 @@ function drawHero(time) {
 
   const left = glide / start;
   const eased = left * left * (3 - 2 * left);
-  const gutter = parseFloat(getComputedStyle(header).paddingLeft);
   const spare = heroImg.offsetHeight - photo.offsetHeight;
-  photo.style.clipPath = `inset(0 ${(gutter * eased).toFixed(2)}px)`;
   heroImg.style.transform = `translate3d(0, ${(-spare * eased).toFixed(2)}px, 0)`;
 
   moving = glide !== target;

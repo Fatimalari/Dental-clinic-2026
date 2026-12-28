@@ -135,7 +135,7 @@ html:has(.menu[open]) { overflow: hidden; }
 h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -.045em; }
 .hero-side { flex: 0 1 21.5vw; min-width: 280px; }
 .hero-side p { margin-bottom: 26px; color: var(--grey); }
-/* Hero photo: script.js trims the sides to line up with the text and opens them to full screen on scroll.
+/* Hero photo: edge to edge, and it fills the screen once it reaches the top.
    The stage is taller than the photo, so the full-screen photo holds for a moment before the next section pushes it up. */
 .hero-stage { height: 145vh; height: 145svh; }
 .hero-photo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
