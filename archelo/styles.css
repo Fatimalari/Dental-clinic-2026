@@ -108,9 +108,7 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 
 /* Expertise */
 .services { padding-block: clamp(56px, 4.6vw, 92px) clamp(24px, 2.4vw, 48px); }
-.eyebrow { margin-bottom: 18px; font-size: 14px; font-weight: 450; color: var(--grey); }
 .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: clamp(32px, 4vw, 72px); }
-.services-head h2 { max-width: 13.5em; }
 .services-head .btn { flex: none; }
 .panels { display: flex; gap: 12px; height: clamp(440px, 40vw, 760px); }
 .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--ink); color: #fff; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
@@ -145,7 +143,6 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 /* Process */
 .process { padding-block: clamp(56px, 4.4vw, 88px) clamp(64px, 7vw, 130px); }
 .process-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: clamp(32px, 3.7vw, 68px); }
-.process-head h2 { max-width: 11.5em; }
 .process-head p { flex: 0 1 25vw; min-width: 260px; color: var(--grey); }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0; list-style: none; }
 .steps li { padding: clamp(24px, 2vw, 38px); border-radius: 18px; background: var(--card); color: #fff; }
@@ -156,7 +153,6 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 /* Reviews */
 .reviews { padding-block: clamp(56px, 4.6vw, 92px) clamp(56px, 6vw, 110px); background: #f5f2eb; }
 .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: clamp(32px, 4vw, 72px); }
-.reviews-head h2 { max-width: 13em; }
 .reviews-head p { flex: none; color: var(--grey); }
 .reviews-grid { display: grid; grid-template-columns: 0.62fr 1fr; gap: 20px; }
 .review-photo { position: relative; overflow: hidden; min-height: clamp(460px, 45vw, 820px); border-radius: 28px; }
