@@ -5,6 +5,25 @@ const heroReady = document.querySelector('.hero-img').decode().catch(() => {});
 
 Promise.all([wait(1900), Promise.race([heroReady, wait(4000)])]).then(() => intro.classList.add('is-done'));
 
+// Hero photo: grows to full screen as it reaches the top, and the header turns see-through while it sits over the photo.
+const header = document.querySelector('.header');
+const stage = document.querySelector('.hero-stage');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+function moveHero() {
+  const { top, bottom } = stage.getBoundingClientRect();
+  header.classList.toggle('on-photo', top <= header.offsetHeight / 2 && bottom > header.offsetHeight);
+  if (bottom < 0) return;
+  const start = top + scrollY;
+  const left = calm.matches ? 0 : Math.max(0, Math.min(top, start));
+  stage.style.setProperty('--top', `${left}px`);
+  stage.style.setProperty('--p', 1 - left / start);
+}
+
+addEventListener('scroll', moveHero, { passive: true });
+addEventListener('resize', moveHero);
+moveHero();
+
 // Full-screen menu. The dialog element handles Escape and keeps keyboard focus inside.
 const menu = document.querySelector('.menu');
 const menuLinks = [...menu.querySelectorAll('nav a')];

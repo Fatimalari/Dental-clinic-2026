@@ -94,6 +94,10 @@ h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -.018em; }
 .header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter); background: #fff; }
 .logo { display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 550; letter-spacing: -.03em; }
 .logo svg { width: 27px; height: 27px; }
+.header { transition: background-color .3s, color .3s; }
+.header::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 112px; background: linear-gradient(rgb(20 18 17 / .72), rgb(20 18 17 / .45) 50%, transparent); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.header.on-photo::before { opacity: 1; }
+.header.on-photo { background: transparent; color: #fff; --brown: var(--tan); }
 .menu-open, .menu-close { display: flex; align-items: center; justify-content: flex-end; width: 50px; height: 50px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .menu-open i { width: 34px; height: 11px; border-block: 2px solid; transition: height .25s; }
 .menu-close i { position: relative; width: 26px; height: 26px; }
@@ -124,7 +128,11 @@ html:has(.menu[open]) { overflow: hidden; }
 h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -.045em; }
 .hero-side { flex: 0 1 21.5vw; min-width: 280px; }
 .hero-side p { margin-bottom: 26px; color: var(--grey); }
-.hero-img { height: 48.6vw; object-position: 50% 60%; }
+/* Hero photo: script.js sets --p from 0 (lined up with the text) to 1 (full screen) and --top, its distance from the top of the screen.
+   The stage is taller than the photo, so the full-screen photo holds for a moment before the next section pushes it up. */
+.hero-stage { height: 145vh; height: 145svh; }
+.hero-photo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; clip-path: inset(0 calc((1 - var(--p, 1)) * var(--gutter))); }
+.hero-img { height: 100vh; height: 100svh; object-position: 50% 55%; transform: translateY(calc(var(--top, 0px) * -.6)); }
 
 /* Studio */
 .studio { padding-block: clamp(64px, 6vw, 110px) clamp(48px, 4.6vw, 84px); background: #f5f2eb; text-align: center; }
@@ -292,7 +300,7 @@ details[open] .plus::after { transform: none; }
   .hero-top, .process-head { flex-direction: column; align-items: flex-start; gap: 24px; }
   h1 { font-size: clamp(36px, 11.2vw, 76px); }
   .hero-side, .process-head p { flex: none; min-width: 0; max-width: 34em; }
-  .hero-img { height: 100vw; }
+  .hero-stage { height: 125vh; height: 125svh; }
   .statement img { width: 2em; height: .86em; }
   .stats { grid-template-columns: 1fr 1fr; }
   .wide .photo { aspect-ratio: 1.206; }
@@ -328,5 +336,6 @@ details[open] .plus::after { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .intro { display: none; }
+  .hero-stage { height: auto; }
   * { transition: none !important; animation: none !important; }
 }

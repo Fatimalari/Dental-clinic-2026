@@ -70,10 +70,14 @@
         <a class="btn btn-dark" href="#contact">Start a project <span class="dot"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
       </div>
     </div>
-    <picture>
-      <source media="(max-width: 700px)" srcset="images/hero-small.webp">
-      <img class="hero-img" src="images/hero.webp" width="2400" height="1300" fetchpriority="high" alt="Modern two-storey house at dusk with warm light glowing from its windows">
-    </picture>
+    <div class="hero-stage">
+      <div class="hero-photo">
+        <picture>
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="images/hero-small.webp">
+          <img class="hero-img" src="images/hero.webp" width="2400" height="1600" fetchpriority="high" alt="Modern two-storey house at dusk with warm light glowing from its windows">
+        </picture>
+      </div>
+    </div>
   </section>
 
   <section class="studio" id="studio" aria-labelledby="studio-title">
