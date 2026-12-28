@@ -108,8 +108,9 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 
 /* Expertise */
 .services { padding-block: clamp(56px, 4.6vw, 92px) clamp(24px, 2.4vw, 48px); }
-.services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: clamp(32px, 4vw, 72px); }
-.services-head .btn { flex: none; }
+.services-head { margin-bottom: 44px; }
+.services-head div { padding-top: clamp(0px, 1.6vw, 32px); }
+.services-head p { margin-bottom: 26px; color: var(--grey); }
 .panels { display: flex; gap: 12px; height: clamp(440px, 40vw, 760px); }
 .panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--ink); color: #fff; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
 .panel.is-open { flex-grow: 4.2; }
@@ -265,7 +266,6 @@ details[open] .plus::after { transform: none; }
   .wide .photo { aspect-ratio: 1.206; }
 }
 @media (max-width: 760px) {
-  .services-head { flex-direction: column; align-items: flex-start; }
   .panels { flex-direction: column; gap: 8px; height: 640px; }
   .panel.is-open { flex-grow: 5; }
   .panel button span { left: 20px; bottom: 50%; writing-mode: initial; transform: translateY(50%); }
