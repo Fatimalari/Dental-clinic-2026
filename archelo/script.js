@@ -1,3 +1,10 @@
+// Preloader: stays long enough for the logo and name to play, and until the hero photo is ready (4 seconds at most).
+const intro = document.querySelector('.intro');
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const heroReady = document.querySelector('.hero-img').decode().catch(() => {});
+
+Promise.all([wait(1900), Promise.race([heroReady, wait(4000)])]).then(() => intro.classList.add('is-done'));
+
 // Full-screen menu. The dialog element handles Escape and keeps keyboard focus inside.
 const menu = document.querySelector('.menu');
 const menuLinks = [...menu.querySelectorAll('nav a')];

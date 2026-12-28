@@ -39,6 +39,20 @@ h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -.018em; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 20; padding: 12px 18px; background: var(--ink); color: #fff; }
 .skip:focus { top: 12px; }
 
+/* Preloader. script.js lifts it once the hero photo is ready; if that never happens it lifts itself after 5s. */
+.intro { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(20px, 2vw, 34px); background: var(--ink); color: #fff; animation: intro-lift .9s 5s cubic-bezier(.76, 0, .24, 1) forwards; }
+.intro.is-done { animation: intro-lift-now .9s cubic-bezier(.76, 0, .24, 1) forwards; }
+.intro svg { width: clamp(84px, 8vw, 150px); overflow: visible; }
+.intro path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw .95s cubic-bezier(.5, 0, .2, 1) forwards; }
+.intro path:nth-child(2) { animation-delay: .16s; }
+.intro path:nth-child(3) { animation-delay: .32s; }
+.intro p { display: flex; overflow: hidden; font-size: clamp(38px, 4vw, 76px); line-height: 1.2; letter-spacing: -.045em; }
+.intro b { font-weight: 500; transform: translateY(105%); animation: intro-rise .7s calc(.6s + var(--i) * .045s) cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-rise { to { transform: none; } }
+@keyframes intro-lift { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes intro-lift-now { to { transform: translateY(-100%); visibility: hidden; } }
+
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; gap: 14px;
@@ -295,5 +309,6 @@ details[open] .plus::after { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .intro { display: none; }
   * { transition: none !important; animation: none !important; }
 }
