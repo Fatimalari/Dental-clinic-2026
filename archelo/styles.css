@@ -187,12 +187,9 @@ h1 { font-size: clamp(42px, 6.15vw, 116px); line-height: 1.15; letter-spacing: -
 
 /* Questions */
 .faq { display: grid; grid-template-columns: 0.6fr 1fr; gap: clamp(32px, 3.6vw, 68px); padding-block: clamp(56px, 6vw, 110px); }
-.faq h2 { margin-bottom: 28px; }
-.call-card { padding: clamp(20px, 2vw, 36px); border-radius: 28px; background: #f5f2eb; }
-.call-card img { aspect-ratio: 2.24; border-radius: 16px; }
+.faq h2 { margin-bottom: clamp(24px, 2.4vw, 44px); text-wrap: balance; }
+.faq-call p { max-width: 25em; margin: 8px 0 24px; color: var(--grey); }
 .faq h3 { font-size: clamp(19px, 1.6vw, 28px); line-height: 1.35; letter-spacing: -.025em; }
-.call-card h3 { margin: 20px 0 10px; }
-.call-card p { margin-bottom: 20px; color: var(--grey); }
 .faq-list { interpolate-size: allow-keywords; }
 .faq-list details { border-bottom: 1px solid #dcdad7; }
 .faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: clamp(20px, 2vw, 34px); cursor: pointer; list-style: none; }
@@ -285,7 +282,6 @@ details[open] .plus::after { transform: none; }
 }
 @media (max-width: 760px) {
   .faq { grid-template-columns: 1fr; }
-  .call-card { border-radius: 20px; }
   .faq-list p { padding-right: 0; }
   .footer-links { grid-template-columns: 1fr 1fr; }
 }
