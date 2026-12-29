@@ -63,7 +63,7 @@ function productRow(id, color = products.get(id).color) {
 
 // Bag
 const freeShipping = 75;
-const pairs = { hoodie: ['denim', 'runner'], shell: ['linen', 'runner'], shirt: ['wool', 'derby'], puffer: ['argyle', 'wool'], blazer: ['shirt', 'wool'], suede: ['denim', 'shirt'], denim: ['hoodie', 'derby'], derby: ['wool', 'argyle'], runner: ['hoodie', 'linen'], linen: ['shirt', 'runner'], argyle: ['wool', 'derby'], wool: ['argyle', 'derby'] };
+const pairs = { hoodie: ['denim', 'runner'], shell: ['linen', 'runner'], shirt: ['wool', 'derby'], puffer: ['argyle', 'wool'], blazer: ['shirt', 'wool'], suede: ['denim', 'shirt'], denim: ['hoodie', 'derby'], derby: ['wool', 'argyle'], runner: ['hoodie', 'linen'], linen: ['shirt', 'runner'], argyle: ['wool', 'derby'], wool: ['argyle', 'derby'], jacket: ['hoodie', 'linen'] };
 const items = new Map();
 function addToBag(id, color) {
   const key = `${id}-${color}`;
