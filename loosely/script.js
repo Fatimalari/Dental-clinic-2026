@@ -14,9 +14,9 @@ addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // Text and cards rise in as they come into view.
-$$('.hero-text > *, .shelf h2, .look h2, .shelf .card, .look-set:first-of-type .card, .tile-text, .collab-text > *, .signup, .footer-links > div').forEach((el) => {
+$$('.hero-text > :not(h1), .shelf h2, .look h2, .shelf .card, .look-set:first-of-type .card, .tile-text, .collab-text > *, .signup, .footer-links > div').forEach((el) => {
   const index = [...el.parentElement.children].indexOf(el);
-  el.style.setProperty('--d', `${index * 0.07}s`);
+  el.style.setProperty('--d', `${index * 0.07 + (el.closest('.hero:not(.sale)') ? 0.6 : 0)}s`);
   el.classList.add('rise');
 });
 const watcher = new IntersectionObserver((entries) => {
@@ -27,6 +27,17 @@ const watcher = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '0px 0px -8% 0px' });
 $$('.rise').forEach((el) => watcher.observe(el));
+
+// The giant name in the footer: letters rise one by one once a third of it is in view.
+const giant = $('.footer-logo');
+$$('span', giant).forEach((letter, i) => letter.style.setProperty('--i', i));
+new IntersectionObserver(([{ isIntersecting }], self) => {
+  if (!isIntersecting) return;
+  giant.classList.add('is-in');
+  self.disconnect();
+}, { threshold: 0.33 }).observe(giant);
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Dialogs
 const [bag, menu, search, saved] = ['.bag', '.menu', '.search', '.saved'].map((name) => $(name));
@@ -65,16 +76,54 @@ function productRow(id, color = products.get(id).color) {
 const freeShipping = 75;
 const pairs = { hoodie: ['denim', 'runner'], shell: ['linen', 'runner'], shirt: ['wool', 'derby'], puffer: ['argyle', 'wool'], blazer: ['shirt', 'wool'], suede: ['denim', 'shirt'], denim: ['hoodie', 'derby'], derby: ['wool', 'argyle'], runner: ['hoodie', 'linen'], linen: ['shirt', 'runner'], argyle: ['wool', 'derby'], wool: ['argyle', 'derby'], jacket: ['hoodie', 'linen'] };
 const items = new Map();
-function addToBag(id, color) {
+let flying = 0;
+async function addToBag(id, color, from) {
   const key = `${id}-${color}`;
   const item = items.get(key) || { id, color, count: 0 };
   item.count += 1;
   items.set(key, item);
-  drawBag();
+  if (from && !calm.matches) {
+    flying += 1;
+    drawBag();
+    await flyToBag(`images/${key}.webp`, from);
+    flying -= 1;
+    drawBadge();
+  } else {
+    drawBag();
+  }
   const open = $('.bag-open');
   open.classList.remove('is-bumped');
   void open.offsetWidth;
   open.classList.add('is-bumped');
+}
+// A small photo of the product travels in a curve from the card to the bag icon.
+async function flyToBag(src, from) {
+  const start = from.getBoundingClientRect();
+  const icon = $('.bag-open').getBoundingClientRect();
+  // The header may still be sliding back in, so aim at where it will rest.
+  const rest = Math.max(0, header.previousElementSibling.getBoundingClientRect().bottom);
+  const top = rest + (icon.top - header.getBoundingClientRect().top);
+  const photo = document.createElement('div');
+  photo.className = 'flying';
+  photo.innerHTML = `<img src="${src}" width="780" height="1000" alt="">`;
+  document.body.append(photo);
+  const { offsetWidth: w, offsetHeight: h } = photo;
+  const left = start.left + (start.width - w) / 2;
+  const y = start.top + (start.height - h) / 2;
+  photo.style.left = `${left}px`;
+  photo.style.top = `${y}px`;
+  const dx = icon.left + icon.width / 2 - left - w / 2;
+  const dy = top + icon.height / 2 - y - h / 2;
+  const time = { duration: 850, fill: 'both' };
+  photo.animate([{ translate: '0' }, { translate: `${dx}px 0` }], { ...time, easing: 'cubic-bezier(.45, 0, .7, .75)' });
+  const flight = $('img', photo).animate([
+    { translate: '0', scale: 0.6, opacity: 0, easing: 'cubic-bezier(.2, .7, .2, 1)' },
+    { translate: '0 -10px', scale: 1, opacity: 1, offset: 0.22, easing: 'cubic-bezier(.35, .1, .3, 1)' },
+    { opacity: 1, offset: 0.88 },
+    { translate: `0 ${dy}px`, scale: 0.16, opacity: 0 },
+  ], time);
+  await flight.finished.catch(() => {});
+  photo.remove();
 }
 function bagRow([key, item]) {
   const { name, price } = products.get(item.id);
@@ -105,10 +154,15 @@ function drawBag() {
   const match = all.reverse().flatMap((item) => pairs[item.id]).find((id) => !inBag.has(id));
   $('.bag-pair').hidden = !match;
   $('.bag-pair ul').replaceChildren(...(match ? [productRow(match)] : []));
-  const badge = $('.bag-open b');
-  badge.hidden = count === 0;
-  badge.textContent = count;
+  drawBadge();
   $('.bag-open').setAttribute('aria-label', `Your bag, ${count} ${count === 1 ? 'item' : 'items'}`);
+}
+// The number waits for photos that are still on their way.
+function drawBadge() {
+  const landed = [...items.values()].reduce((sum, item) => sum + item.count, 0) - flying;
+  const badge = $('.bag-open b');
+  badge.hidden = landed <= 0;
+  badge.textContent = landed;
 }
 // Connect a real checkout here before launch.
 $('.checkout').addEventListener('click', () => { $('.bag-note').textContent = 'Checkout opens when the shop goes live.'; });
@@ -162,7 +216,7 @@ document.addEventListener('click', (event) => {
       photo.classList.remove('is-changing');
     });
   } else if (button.matches('.add')) {
-    addToBag(id, colorOf(card));
+    addToBag(id, colorOf(card), $('.card-photo', card));
     header.classList.remove('is-hidden');
     const label = $('span', button);
     label.textContent = 'Added';
@@ -187,7 +241,7 @@ function showLook(step) {
     if (i !== look) photo.setAttribute('aria-hidden', 'true');
   });
   sets.forEach((set, i) => { set.hidden = i !== look; });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!calm.matches) {
     $$('.card', sets[look]).forEach((card, i) => card.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0' }], { duration: 550, delay: i * 60, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
   }
   $('.look-count').textContent = `${look + 1} / ${photos.length}`;
