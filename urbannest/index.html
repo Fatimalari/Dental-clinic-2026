@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrbanNest | Homes for sale and rent</title>
+<meta name="description" content="Buy, sell, rent or invest with UrbanNest. Browse homes in prime locations, book a call with an expert or get a free home valuation.">
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11-8.5 11Z"/></symbol>
+  <symbol id="bed" viewBox="0 0 24 24"><path d="M3 18.5v-6h18v6M3 16h18M5 12.5V6.5h14v6M8 12.5V10h3v2.5M13 12.5V10h3v2.5"/></symbol>
+  <symbol id="bath" viewBox="0 0 24 24"><path d="M3 12.5h18v2a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 14.5zM5.5 12.5v-6a2.5 2.5 0 0 1 5 0M7 19l-1 2M17 19l1 2"/></symbol>
+  <symbol id="area" viewBox="0 0 24 24"><path d="M4 4v16h16zM8 14v2h2"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="m3.5 11 8.5-7 8.5 7M6 9.5V20h12V9.5"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17zM4 6l8 7 8-7"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.7a12 12 0 0 0 6.3 6.3l1.7-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5Z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M15 6l6 6-6 6"/></symbol>
+  <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="logo" viewBox="0 0 66 38"><path fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" d="M4 38V21L20 8l14 11.5M20 38V25.5L43 5l17 11"/></symbol>
+</svg>
+
+<header class="header">
+  <a class="logo" href="#top" aria-label="UrbanNest, home"><svg aria-hidden="true"><use href="#logo"/></svg><span>URBANNEST</span></a>
+  <nav class="nav" aria-label="Main"><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#listings">Listings</a><a href="#faq">Blogs</a></nav>
+  <div class="header-end"><button class="btn" type="button" data-open="call">Book a Call</button><button class="menu-btn" type="button" data-open="menu" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg></button></div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <h1 class="rise">Find Your Perfect Property<br> with Confidence</h1>
+    <p class="rise" style="--i:1">Whether you’re buying, selling, or investing, we make finding the right property simple. Explore premium homes, apartments, commercial spaces, and investment opportunities with expert guidance every step of the way.</p>
+    <div class="hero-photo"><picture><source media="(max-width: 600px)" srcset="images/hero-small.webp"><img src="images/hero.webp" width="2400" height="1020" alt="Black and timber house around a tall gum tree, with a green lawn" fetchpriority="high"></picture></div>
+    <form class="search" aria-label="Search properties">
+      <div class="field"><label for="words">Looking for</label><input id="words" name="words" placeholder="What are you looking for?" autocomplete="off"></div>
+      <div class="field"><label for="type">Type</label><select id="type" name="type"><option value="">Property type</option><option value="house">House</option><option value="loft">Loft</option><option value="villa">Villa</option></select></div>
+      <div class="field"><label for="price">Price</label><select id="price" name="price"><option value="">Price</option><optgroup label="For rent, per month"><option value="rent-5000">Up to $5,000</option><option value="rent-15000">Up to $15,000</option></optgroup><optgroup label="For sale"><option value="sale-600000">Up to $600,000</option><option value="sale-900000">Up to $900,000</option></optgroup></select></div>
+      <div class="field"><label for="place">Location</label><select id="place" name="place"><option value="">Property address</option><option value="Highland Park">Highland Park, Dallas</option><option value="Westchester">Westchester, New York</option><option value="Deep Ellum">Deep Ellum, Dallas</option><option value="Preston Hollow">Preston Hollow, Dallas</option></select></div>
+      <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#find"/></svg>Search</button>
+    </form>
+  </section>
+
+  <section class="about wrap" id="about">
+    <div class="about-photo"><img src="images/about.webp" width="1200" height="1080" alt="White beach house on stilts above the sea" loading="lazy"></div>
+    <div class="about-text">
+      <p class="fade-text rise">With expert market knowledge and a <span class="keep">client-first</span> approach, we help buyers, sellers, and investors navigate residential and commercial real estate with confidence and personalised service.</p>
+      <a class="btn btn-line rise" href="#team">More about us</a>
+      <dl class="stats rise"><div><dt>Years of experience</dt><dd>10</dd></div><div><dt>Expert agents</dt><dd>15</dd></div><div><dt>Properties sold</dt><dd>850</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="head"><h2 class="fade-text rise">Comprehensive Real Estate Services<br> Tailored to Your Property Needs</h2><a class="btn btn-line" href="#journey">Browse services</a></div>
+    <div class="services">
+      <article class="service"><img src="images/service-search.webp" width="900" height="840" alt="White and timber two-storey house with a stone path" loading="lazy"><div class="service-card"><h3>Property Search</h3><p>Browse through curated listings tailored to your needs and lifestyle.</p><a href="#listings">Browse listings</a></div></article>
+      <article class="service"><img src="images/service-consult.webp" width="900" height="840" alt="Timber entrance of a modern home" loading="lazy"><div class="service-card"><h3>Expert Consultation</h3><p>Work with real estate professionals who guide you in making the right choice.</p><a href="#call" data-open="call">Book a consultation</a></div></article>
+      <article class="service"><img src="images/service-value.webp" width="900" height="840" alt="White villa with an open terrace and a pool" loading="lazy"><div class="service-card"><h3>Home Valuation</h3><p>Know your property’s true value with our data-driven valuation services.</p><a href="#valuation">Get your estimate</a></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="listings">
+    <div class="head"><h2 class="fade-text rise">Discover Exceptional Properties<br> in Prime Locations</h2><button class="btn btn-line" type="button" data-all>Browse listings</button></div>
+    <div class="filters"><button type="button" data-deal="" aria-pressed="true">All</button><button type="button" data-deal="rent" aria-pressed="false">For rent</button><button type="button" data-deal="sale" aria-pressed="false">For sale</button><p class="result" role="status">4 properties</p></div>
+    <div class="homes">
+      <article class="home" data-deal="rent" data-type="house" data-place="Highland Park" data-price="12000"><img src="images/home-maple.webp" width="1320" height="1560" alt="White house with timber ceilings and a pool" loading="lazy"><span class="tag">For rent</span><button class="heart" type="button" aria-pressed="false" aria-label="Save Maple Ridge Residence"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button><div class="home-card"><p class="price">$12,000 <small>/ month</small></p><h3>Maple Ridge Residence</h3><p>Highland Park, Dallas</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#bed"/></svg>4 beds</li><li><svg class="icon" aria-hidden="true"><use href="#bath"/></svg>3 baths</li><li><svg class="icon" aria-hidden="true"><use href="#area"/></svg>320 m²</li></ul></div></article>
+      <article class="home" data-deal="sale" data-type="house" data-place="Westchester" data-price="860000"><img src="images/home-suburban.webp" width="1320" height="1560" alt="Red brick family house on a wide lawn" loading="lazy"><span class="tag">For sale</span><button class="heart" type="button" aria-pressed="false" aria-label="Save Suburban Dream House"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button><div class="home-card"><p class="price">$860,000</p><h3>Suburban Dream House</h3><p>Westchester, New York</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#bed"/></svg>5 beds</li><li><svg class="icon" aria-hidden="true"><use href="#bath"/></svg>4 baths</li><li><svg class="icon" aria-hidden="true"><use href="#area"/></svg>410 m²</li></ul></div></article>
+      <article class="home" data-deal="rent" data-type="loft" data-place="Deep Ellum" data-price="3200"><img src="images/home-loft.webp" width="1320" height="1560" alt="Tall modern home with a lit entrance at sunset" loading="lazy"><span class="tag">For rent</span><button class="heart" type="button" aria-pressed="false" aria-label="Save Stylish Downtown Loft"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button><div class="home-card"><p class="price">$3,200 <small>/ month</small></p><h3>Stylish Downtown Loft</h3><p>Deep Ellum, Dallas</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#bed"/></svg>2 beds</li><li><svg class="icon" aria-hidden="true"><use href="#bath"/></svg>2 baths</li><li><svg class="icon" aria-hidden="true"><use href="#area"/></svg>95 m²</li></ul></div></article>
+      <article class="home" data-deal="sale" data-type="villa" data-place="Preston Hollow" data-price="540000"><img src="images/home-woodland.webp" width="1320" height="1560" alt="Black timber villa glowing at dusk" loading="lazy"><span class="tag">For sale</span><button class="heart" type="button" aria-pressed="false" aria-label="Save Woodland Glass Villa"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button><div class="home-card"><p class="price">$540,000</p><h3>Woodland Glass Villa</h3><p>Preston Hollow, Dallas</p><ul class="facts"><li><svg class="icon" aria-hidden="true"><use href="#bed"/></svg>3 beds</li><li><svg class="icon" aria-hidden="true"><use href="#bath"/></svg>3 baths</li><li><svg class="icon" aria-hidden="true"><use href="#area"/></svg>240 m²</li></ul></div></article>
+    </div>
+    <div class="none" hidden><p>No properties match that search yet.</p><button class="btn" type="button" data-all>Show all properties</button></div>
+  </section>
+
+  <section class="section" id="journey">
+    <div class="head"><h2 class="fade-text rise">Expert Guidance for Every<br> Property Journey</h2></div>
+    <ol class="steps" style="list-style:none">
+      <li class="rise" style="--i:0"><span>01 — Search</span><h3>Find the right fit</h3><p>We learn your priorities and shortlist properties that genuinely match your budget and lifestyle.</p></li>
+      <li class="rise" style="--i:1"><span>02 — Tour</span><h3>See it in person</h3><p>Private viewings on your schedule, with honest input on the good, the bad and the negotiable.</p></li>
+      <li class="rise" style="--i:2"><span>03 — Offer</span><h3>Negotiation Support</h3><p>Data-backed pricing and sharp negotiation to secure the best possible terms for you.</p></li>
+      <li class="rise" style="--i:3"><span>04 — Close</span><h3>Sign with clarity</h3><p>We manage the paperwork and coordination so closing day is smooth and stress-free.</p></li>
+    </ol>
+  </section>
+
+  <section class="value" id="valuation">
+    <svg viewBox="0 0 1340 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200V95l50-38 50 38v105z"/><path d="M85 200V70h95v130z"/><path d="M165 200v-75l75-55 75 55v75z"/><path d="M300 200V40l40-32 40 32v160z"/><path d="M365 200v-85h120v85z"/><path d="M470 200v-120l62-48 62 48v120z"/><path d="M580 200v-70h140v70z"/><path d="M700 200V60l50-38 50 38v140z"/><path d="M785 200v-90l72-52 72 52v90z"/><path d="M915 200V85h100v115z"/><path d="M1000 200v-65l66-50 66 50v65z"/><path d="M1115 200V50l44-34 44 34v150z"/><path d="M1190 200v-85l75-55 75 55v85z"/></svg>
+    <div><h2 class="rise">Find out what your<br> home is worth</h2><p class="rise" style="--i:1">Share your address and we’ll look at recent sales nearby, the condition of your home and what buyers want right now, then send you a clear estimate.</p></div>
+    <form data-sample="This is a sample form, so nothing was sent.">
+      <h3>Free home valuation</h3><p>Enter your address and we’ll take it from there</p>
+      <div class="field with-icon"><label for="v-address">Property address</label><svg class="icon" aria-hidden="true"><use href="#house"/></svg><input id="v-address" name="address" placeholder="Property address" autocomplete="street-address" required></div>
+      <div class="field with-icon"><label for="v-email">Email address</label><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><input id="v-email" name="email" type="email" placeholder="Email address" autocomplete="email" required></div>
+      <button class="btn" type="submit">Get my estimate</button>
+      <p class="note" role="status">No spam. Only valuable property updates.</p>
+    </form>
+  </section>
+
+  <section class="section" id="team">
+    <div class="head"><h2 class="fade-text rise">Meet the Experts Behind Your<br> Property Success</h2><a class="btn" href="#team">Meet full team</a></div>
+    <div class="team">
+      <article><div class="team-photo"><img src="images/team-alex.webp" width="900" height="830" alt="Alex Johns" loading="lazy"></div><h3>Alex Johns</h3><p>Founder &amp; Real Estate Director</p><div class="team-links"><a href="tel:+12125550188" aria-label="Call Alex Johns"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></a><a href="mailto:hello@urbannest.com" aria-label="Email Alex Johns"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a></div></article>
+      <article><div class="team-photo"><img src="images/team-maria.webp" width="900" height="830" alt="Maria Steph" loading="lazy"></div><h3>Maria Steph</h3><p>Senior Real Estate Consultant</p><div class="team-links"><a href="tel:+12125550188" aria-label="Call Maria Steph"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></a><a href="mailto:hello@urbannest.com" aria-label="Email Maria Steph"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a></div></article>
+      <article><div class="team-photo"><img src="images/team-edward.webp" width="900" height="830" alt="Edward Chirs" loading="lazy"></div><h3>Edward Chirs</h3><p>Property Sales Specialist</p><div class="team-links"><a href="tel:+12125550188" aria-label="Call Edward Chirs"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg></a><a href="mailto:hello@urbannest.com" aria-label="Email Edward Chirs"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a></div></article>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div><h2 class="fade-text rise">Frequently asked<br> questions</h2>
+      <div class="ask"><h3>Still have a question?</h3><p>Our team is happy to talk it through. No obligation, no pressure.</p><button class="btn" type="button" data-open="call">Book a free call</button><p>or email us at <a href="mailto:hello@urbannest.com"><u>hello@urbannest.com</u></a></p></div>
+    </div>
+    <div>
+      <details name="faq"><summary>How much does it cost to work with UrbanNest?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>The first call and the home valuation are free. If you decide to go ahead, we agree the fee with you in writing before any work starts.</p></details>
+      <details name="faq"><summary>How long does buying or selling usually take?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>It depends on the home, the area and how ready the paperwork is. After the first call we give you a realistic timeline and keep it updated at every step.</p></details>
+      <details name="faq"><summary>Can you help with mortgages and financing?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. We can introduce you to mortgage advisers and help you understand what you can comfortably afford before you make an offer.</p></details>
+      <details name="faq"><summary>Do you handle commercial and investment property?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. We help with offices, retail spaces and investment homes as well as family houses. Tell us your goal and we will shortlist to match.</p></details>
+      <details name="faq"><summary>Is the home valuation really free?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes, and there is no obligation. Share your address and email, and you can decide what to do with the estimate.</p></details>
+    </div>
+  </section>
+
+  <section class="cta"><img src="images/cta.webp" width="2400" height="1020" alt="" loading="lazy"><h2 class="rise">Ready to find your place?</h2><button class="btn" type="button" data-open="call">Book a Call</button></section>
+</main>
+
+<footer class="footer">
+  <svg class="wordmark" viewBox="0 0 600 73" role="img" aria-label="UrbanNest"><text x="-4.5" y="73" textLength="607" lengthAdjust="spacing">URBANNEST</text></svg>
+  <div class="footer-grid">
+    <div class="news"><form data-sample="This is a sample form, so nothing was sent."><h3><label for="n-email">Newsletter</label></h3><div><input id="n-email" name="email" type="email" placeholder="Email address" autocomplete="email" required><button type="submit" aria-label="Sign up"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div><p class="note" role="status">No spam. Only valuable property updates.</p></form><div class="social" style="border:0"><a href="#top" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#ig)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.93.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.95 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="#top" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866ff" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="#top" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="#top" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div></div>
+    <div><h3>Quick Links</h3><ul><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#listings">Listings</a></li><li><a href="#faq">Blogs</a></li></ul></div>
+    <div><h3>Legal</h3><ul><li><a href="#top">Terms of service</a></li><li><a href="#top">Privacy policy</a></li><li><a href="#top">Cookie policy</a></li></ul></div>
+    <div class="contacts"><h3>Contacts</h3><dl><dt>Phone</dt><dd><a href="tel:+12125550188">+1 (212) 555-0188</a></dd><dt>Email</dt><dd><a href="mailto:hello@urbannest.com">hello@urbannest.com</a></dd><dt>Address</dt><dd>123 Park Avenue, Downtown, New York, NY 10001, USA</dd></dl></div>
+  </div>
+  <p class="copy">© 2026 UrbanNest. Sample website: the people, homes and prices are examples.</p>
+</footer>
+
+<dialog id="call" aria-labelledby="call-title"><button class="close" type="button" aria-label="Close"><svg class="icon" style="rotate:45deg" aria-hidden="true"><use href="#plus"/></svg></button>
+  <h2 id="call-title">Book a call</h2><p>Leave your details and an expert will ring you back.</p>
+  <form data-sample="This is a sample form, so nothing was sent."><div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div><div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" required></div><div class="field"><label for="c-about">What is it about?</label><select id="c-about" name="about"><option>Buying a home</option><option>Selling a home</option><option>Renting</option><option>Investing</option></select></div><button class="btn" type="submit">Book my call</button><p class="note" role="status">Free, with no obligation.</p></form>
+</dialog>
+<dialog id="menu" aria-label="Menu"><button class="close" type="button" aria-label="Close menu"><svg class="icon" style="rotate:45deg" aria-hidden="true"><use href="#plus"/></svg></button><nav aria-label="Mobile"><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#listings">Listings</a><a href="#faq">Blogs</a></nav><button class="btn" type="button" data-open="call">Book a Call</button></dialog>
+<script src="script.js"></script>
+</body>
+</html>
