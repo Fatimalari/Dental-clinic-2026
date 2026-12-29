@@ -258,7 +258,7 @@ signup.addEventListener('submit', (e) => {
   const valid = email.value.trim() !== '' && email.validity.valid;
   email.setAttribute('aria-invalid', !valid);
   note.textContent = valid
-    ? 'Sign-up is not open yet. Email hello@archelo.studio and we will add you.'
+    ? 'Sign-up is not open yet. Email hello@atelierhorizon.studio and we will add you.'
     : 'Please enter a valid email address, like you@studio.com.';
   if (!valid) email.focus();
 });
