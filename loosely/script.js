@@ -195,6 +195,34 @@ function toggleHeart(id) {
   $('.header .saved-open').setAttribute('aria-label', `Saved items, ${hearts.size}`);
 }
 
+// The new colour opens in a circle from the dot that was pressed, over the old photo.
+async function bloom(card, dot, src) {
+  const frame = $('.card-photo', card);
+  const photo = $('img', frame);
+  const next = new Image(780, 1000);
+  next.src = src;
+  next.alt = '';
+  next.className = 'bloom';
+  await next.decode().catch(() => {});
+  if (dot.getAttribute('aria-pressed') !== 'true') return;
+  if (!calm.matches) {
+    const box = frame.getBoundingClientRect();
+    const from = dot.getBoundingClientRect();
+    const x = from.left + from.width / 2 - box.left;
+    const y = from.top + from.height / 2 - box.top;
+    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) * 1.05;
+    // The newest circle goes on top of any that is still opening.
+    [photo, ...$$('.bloom', frame)].at(-1).after(next);
+    await next.animate(
+      [{ clipPath: `circle(${y - box.height}px at ${x}px ${y}px)` }, { clipPath: `circle(${reach}px at ${x}px ${y}px)` }],
+      { duration: 900, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'both' },
+    ).finished.catch(() => {});
+  }
+  photo.src = src;
+  await photo.decode().catch(() => {});
+  next.remove();
+}
+
 // Product cards: save, change colour, add to bag
 const colorOf = (card) => $('.swatches [aria-pressed="true"]', card).dataset.color;
 document.addEventListener('click', (event) => {
@@ -212,18 +240,12 @@ document.addEventListener('click', (event) => {
     }
   } else if (button.matches('.swatches button')) {
     const { color } = button.dataset;
+    if (color === colorOf(card)) return;
     $$('.swatches button', card).forEach((other) => other.setAttribute('aria-pressed', other === button));
     $$('.worn', card).forEach((worn) => { worn.hidden = worn.dataset.color !== color; });
-    const photo = $('.card-photo img', card);
-    const next = new Image();
-    next.src = `images/${id}-${color}.webp`;
-    photo.classList.add('is-changing');
-    Promise.all([next.decode().catch(() => {}), new Promise((done) => setTimeout(done, 180))]).then(() => {
-      if (colorOf(card) !== color) return;
-      photo.src = next.src;
-      photo.alt = `${name} in ${color}`;
-      photo.classList.remove('is-changing');
-    });
+    $('.card-photo', card).classList.remove('show-worn');
+    $('.card-photo img', card).alt = `${name} in ${color}`;
+    bloom(card, button, `images/${id}-${color}.webp`);
   } else if (button.matches('.add')) {
     addToBag(id, colorOf(card), $('.card-photo', card));
     header.classList.remove('is-hidden');
