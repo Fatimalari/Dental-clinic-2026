@@ -16,7 +16,7 @@ onScroll();
 // Text and cards rise in as they come into view.
 $$('.hero-text > :not(h1), .shelf h2, .look h2, .shelf .card, .look-set:first-of-type .card, .tile-text, .collab-text > *, .signup, .footer-links > div').forEach((el) => {
   const index = [...el.parentElement.children].indexOf(el);
-  el.style.setProperty('--d', `${index * 0.07 + (el.closest('.hero:not(.sale)') ? 0.6 : 0)}s`);
+  el.style.setProperty('--d', `${index * 0.07 + (el.closest('.hero:not(.sale)') ? 1 : 0)}s`);
   el.classList.add('rise');
 });
 const watcher = new IntersectionObserver((entries) => {
@@ -72,6 +72,13 @@ function productRow(id, color = products.get(id).color) {
   return row;
 }
 
+// Plays a CSS animation again, even if it has just played.
+function replay(el, name) {
+  el.classList.remove(name);
+  void el.offsetWidth;
+  el.classList.add(name);
+}
+
 // Bag
 const freeShipping = 75;
 const pairs = { hoodie: ['denim', 'runner'], shell: ['linen', 'runner'], shirt: ['wool', 'derby'], puffer: ['argyle', 'wool'], blazer: ['shirt', 'wool'], suede: ['denim', 'shirt'], denim: ['hoodie', 'derby'], derby: ['wool', 'argyle'], runner: ['hoodie', 'linen'], linen: ['shirt', 'runner'], argyle: ['wool', 'derby'], wool: ['argyle', 'derby'], jacket: ['hoodie', 'linen'] };
@@ -91,10 +98,7 @@ async function addToBag(id, color, from) {
   } else {
     drawBag();
   }
-  const open = $('.bag-open');
-  open.classList.remove('is-bumped');
-  void open.offsetWidth;
-  open.classList.add('is-bumped');
+  replay($('.bag-open'), 'is-bumped');
 }
 // A small photo of the product travels in a curve from the card to the bag icon.
 async function flyToBag(src, from) {
@@ -201,6 +205,11 @@ document.addEventListener('click', (event) => {
 
   if (button.matches('.heart')) {
     toggleHeart(id);
+    button.classList.remove('is-popped');
+    if (hearts.has(id)) {
+      replay(button, 'is-popped');
+      replay($('.header .saved-open'), 'is-bumped');
+    }
   } else if (button.matches('.swatches button')) {
     const { color } = button.dataset;
     $$('.swatches button', card).forEach((other) => other.setAttribute('aria-pressed', other === button));
