@@ -29,48 +29,124 @@ const watcher = new IntersectionObserver((entries) => {
 $$('.rise').forEach((el) => watcher.observe(el));
 
 // Dialogs
-const bag = $('.bag');
-const menu = $('.menu');
+const [bag, menu, search, saved] = ['.bag', '.menu', '.search', '.saved'].map((name) => $(name));
 $('.bag-open').addEventListener('click', () => bag.showModal());
 $('.menu-open').addEventListener('click', () => menu.showModal());
-[bag, menu].forEach((dialog) => dialog.addEventListener('click', (event) => {
+$('.search-open').addEventListener('click', () => { drawSearch(); search.showModal(); });
+$$('.saved-open').forEach((button) => button.addEventListener('click', () => { menu.close(); drawSaved(); saved.showModal(); }));
+[bag, menu, search, saved].forEach((dialog) => dialog.addEventListener('click', (event) => {
   if (event.target === dialog || event.target.closest('.close, nav a')) dialog.close();
 }));
 
+// Every product on the page, read from its first card
+const products = new Map();
+$$('.card').forEach((card) => {
+  const { id, name, price, kind } = card.dataset;
+  if (products.has(id)) return;
+  const colors = $$('.swatches button', card).map((button) => button.dataset.color);
+  products.set(id, { name, price: Number(price), color: colors[0], colors, words: `${name} ${kind} ${colors.join(' ')}`.toLowerCase() });
+});
+const capital = (word) => word[0].toUpperCase() + word.slice(1);
+
+// Small product row with an Add button: search, saved items, "Goes well with"
+function productRow(id, color = products.get(id).color) {
+  const { name, price } = products.get(id);
+  const row = document.createElement('li');
+  row.innerHTML = `<img src="images/${id}-${color}.webp" alt=""><div><h3>${name}</h3><p>$${price}</p></div><button class="small-add" type="button" aria-label="Add ${name} to bag">Add</button>`;
+  $('button', row).addEventListener('click', ({ currentTarget }) => {
+    currentTarget.textContent = 'Added';
+    addToBag(id, color);
+    if (!currentTarget.isConnected) $('#bag-title').focus();
+  });
+  return row;
+}
+
 // Bag
+const freeShipping = 75;
+const pairs = { hoodie: ['denim', 'runner'], shell: ['linen', 'runner'], shirt: ['wool', 'derby'], puffer: ['argyle', 'wool'], blazer: ['shirt', 'wool'], suede: ['denim', 'shirt'], denim: ['hoodie', 'derby'], derby: ['wool', 'argyle'], runner: ['hoodie', 'linen'], linen: ['shirt', 'runner'], argyle: ['wool', 'derby'], wool: ['argyle', 'derby'] };
 const items = new Map();
-const colorOf = (card) => $('.swatches [aria-pressed="true"]', card).dataset.color;
-function drawBag() {
-  let count = 0;
-  let total = 0;
-  $('.bag-list').replaceChildren(...[...items].map(([key, item]) => {
-    count += item.count;
-    total += item.count * item.price;
-    const row = document.createElement('li');
-    row.innerHTML = `<img src="images/${key}.webp" alt=""><div>${item.name}<span>${item.color}, $${item.price}${item.count > 1 ? ` &times; ${item.count}` : ''}</span></div><button class="close" type="button" aria-label="Remove ${item.name}">Remove</button>`;
-    $('button', row).addEventListener('click', (event) => {
-      event.stopPropagation();
-      items.delete(key);
-      drawBag();
-      $('.bag-top .close').focus();
-    });
-    return row;
+function addToBag(id, color) {
+  const key = `${id}-${color}`;
+  const item = items.get(key) || { id, color, count: 0 };
+  item.count += 1;
+  items.set(key, item);
+  drawBag();
+  const open = $('.bag-open');
+  open.classList.remove('is-bumped');
+  void open.offsetWidth;
+  open.classList.add('is-bumped');
+}
+function bagRow([key, item]) {
+  const { name, price } = products.get(item.id);
+  const row = document.createElement('li');
+  row.innerHTML = `<img src="images/${key}.webp" alt=""><div><h3>${name}</h3><p>${capital(item.color)}</p><div class="count"><button type="button" aria-label="${item.count > 1 ? 'One less' : 'Remove'} ${name}">&minus;</button><span>${item.count}</span><button type="button" aria-label="One more ${name}">+</button></div></div><b>$${price * item.count}</b>`;
+  $$('button', row).forEach((button, i) => button.addEventListener('click', () => {
+    item.count += i ? 1 : -1;
+    if (!item.count) items.delete(key);
+    const at = [...row.parentElement.children].indexOf(row);
+    drawBag();
+    const same = item.count && $$('.count', bag)[at];
+    (same ? $$('button', same)[i] : $('#bag-title')).focus();
   }));
-  $('.bag-open b').textContent = count;
+  return row;
+}
+function drawBag() {
+  const all = [...items.values()];
+  const count = all.reduce((sum, item) => sum + item.count, 0);
+  const total = all.reduce((sum, item) => sum + item.count * products.get(item.id).price, 0);
+  $('.bag-list').replaceChildren(...[...items].map(bagRow));
+  $('.panel-note', bag).hidden = count > 0;
+  $('.bag-full').hidden = count === 0;
   $('.bag-total b').textContent = `$${total}`;
-  $('.bag-empty').hidden = count > 0;
-  $('.bag-total').hidden = $('.bag-note').hidden = count === 0;
+  $('.bag-note').textContent = '';
+  $('.bag-ship span').textContent = total >= freeShipping ? 'You have free shipping' : `$${freeShipping - total} away from free shipping`;
+  $('.bag-ship').style.setProperty('--part', `${Math.min(100, total / freeShipping * 100)}%`);
+  const inBag = new Set(all.map((item) => item.id));
+  const match = all.reverse().flatMap((item) => pairs[item.id]).find((id) => !inBag.has(id));
+  $('.bag-pair').hidden = !match;
+  $('.bag-pair ul').replaceChildren(...(match ? [productRow(match)] : []));
+  const badge = $('.bag-open b');
+  badge.hidden = count === 0;
+  badge.textContent = count;
+  $('.bag-open').setAttribute('aria-label', `Your bag, ${count} ${count === 1 ? 'item' : 'items'}`);
+}
+// Connect a real checkout here before launch.
+$('.checkout').addEventListener('click', () => { $('.bag-note').textContent = 'Checkout opens when the shop goes live.'; });
+
+// Search
+function drawSearch() {
+  const words = $('input', search).value.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = [...products.keys()].filter((id) => words.every((word) => products.get(id).words.includes(word)));
+  $('.finds', search).replaceChildren(...found.map((id) => productRow(id, products.get(id).colors.find((color) => words.includes(color)))));
+  $('.panel-note', search).textContent = !found.length ? 'No matches. Try a colour or a type of clothing.' : words.length ? `${found.length} ${found.length === 1 ? 'match' : 'matches'}` : 'All products';
+}
+$('input', search).addEventListener('input', drawSearch);
+
+// Saved items
+const hearts = new Set();
+function drawSaved() {
+  $('.finds', saved).replaceChildren(...[...hearts].map((id) => productRow(id)));
+  $('.panel-note', saved).hidden = hearts.size > 0;
+}
+function toggleHeart(id) {
+  if (!hearts.delete(id)) hearts.add(id);
+  $$(`.card[data-id="${id}"] .heart`).forEach((heart) => heart.setAttribute('aria-pressed', hearts.has(id)));
+  const badge = $('.header .saved-open b');
+  badge.hidden = hearts.size === 0;
+  badge.textContent = hearts.size;
+  $('.header .saved-open').setAttribute('aria-label', `Saved items, ${hearts.size}`);
 }
 
 // Product cards: save, change colour, add to bag
+const colorOf = (card) => $('.swatches [aria-pressed="true"]', card).dataset.color;
 document.addEventListener('click', (event) => {
   const card = event.target.closest('.card');
   const button = event.target.closest('button');
   if (!card || !button) return;
-  const { id, name, price } = card.dataset;
+  const { id, name } = card.dataset;
 
   if (button.matches('.heart')) {
-    button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+    toggleHeart(id);
   } else if (button.matches('.swatches button')) {
     const { color } = button.dataset;
     $$('.swatches button', card).forEach((other) => other.setAttribute('aria-pressed', other === button));
@@ -85,17 +161,8 @@ document.addEventListener('click', (event) => {
       photo.classList.remove('is-changing');
     });
   } else if (button.matches('.add')) {
-    const color = colorOf(card);
-    const key = `${id}-${color}`;
-    const item = items.get(key) || { name, price: Number(price), color: color[0].toUpperCase() + color.slice(1), count: 0 };
-    item.count += 1;
-    items.set(key, item);
-    drawBag();
+    addToBag(id, colorOf(card));
     header.classList.remove('is-hidden');
-    const open = $('.bag-open');
-    open.classList.remove('is-bumped');
-    void open.offsetWidth;
-    open.classList.add('is-bumped');
     const label = $('span', button);
     label.textContent = 'Added';
     setTimeout(() => { label.textContent = 'Add to bag'; }, 1300);
