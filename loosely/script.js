@@ -16,7 +16,7 @@ addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // Text and cards rise in as they come into view.
-$$('.hero-text > *, .shelf h2, .look h2, .shelf .card, .look-set:first-of-type .card, .tile-text, .collab-text > *').forEach((el) => {
+$$('.hero-text > *, .shelf h2, .look h2, .shelf .card, .look-set:first-of-type .card, .tile-text, .collab-text > *, .signup, .footer-links > div').forEach((el) => {
   const index = [...el.parentElement.children].indexOf(el);
   el.style.setProperty('--d', `${index * 0.07}s`);
   el.classList.add('rise');
@@ -124,3 +124,17 @@ function showLook(step) {
 }
 $('.look-prev').addEventListener('click', () => showLook(-1));
 $('.look-next').addEventListener('click', () => showLook(1));
+
+// Footer: these pages do not exist yet, so their links stay put.
+$$('[data-soon]').forEach((link) => link.addEventListener('click', (event) => event.preventDefault()));
+
+// Sign-up form: checks the address only. Connect a mailing list here before launch.
+$('.signup').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const email = $('#email');
+  const valid = email.value.trim() !== '' && email.checkValidity();
+  email.setAttribute('aria-invalid', !valid);
+  $('.signup-note').textContent = valid ? 'Thanks for signing up.' : 'Please enter a full email address, like you@email.com.';
+  if (valid) event.target.reset();
+  else email.focus();
+});
