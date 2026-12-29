@@ -113,8 +113,15 @@ h2 { font-size: var(--h2); line-height: 1.2; letter-spacing: -.018em; }
 .menu-close i::before, .menu-close i::after { content: ""; position: absolute; top: 12px; left: 0; width: 100%; height: 2px; background: currentColor; transform: rotate(45deg); }
 .menu-close i::after { transform: rotate(-45deg); }
 html:has(.menu[open]) { overflow: hidden; }
-.menu { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 14px var(--gutter) 28px; border: 0; background: var(--ink); color: #fff; }
-.menu[open] { display: flex; flex-direction: column; gap: 28px; animation: menu-in .45s cubic-bezier(.2, .7, .2, 1); }
+.menu { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 14px var(--gutter) 28px; border: 0; background: var(--ink); color: #fff; flex-direction: column; gap: 28px; clip-path: inset(0 0 100%); transition: clip-path .4s cubic-bezier(.5, 0, .2, 1), display .4s allow-discrete, overlay .4s allow-discrete; }
+.menu[open] { display: flex; clip-path: inset(0); animation: menu-in .45s cubic-bezier(.2, .7, .2, 1); }
+.menu[open] nav a { animation: menu-link .55s calc(.12s + var(--n, 0) * .04s) cubic-bezier(.2, .7, .2, 1) backwards; }
+.menu nav a:nth-child(2) { --n: 1; }
+.menu nav a:nth-child(3) { --n: 2; }
+.menu nav a:nth-child(4) { --n: 3; }
+.menu nav a:nth-child(5) { --n: 4; }
+.menu nav a:nth-child(6) { --n: 5; }
+@keyframes menu-link { from { opacity: 0; transform: translateY(36px); } }
 @keyframes menu-in { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 .menu-top { display: flex; justify-content: space-between; align-items: center; --brown: var(--tan); }
 .menu-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 6vw; align-items: center; }
@@ -336,7 +343,7 @@ details[open] .plus::after { transform: none; }
   .steps { grid-template-columns: 1fr; }
 }
 @media (max-height: 520px) {
-  .menu[open] { gap: 12px; }
+  .menu { gap: 12px; }
   .menu-body { flex: none; margin-block: auto; }
   .menu nav { display: grid; grid-template: repeat(3, auto) / auto auto; grid-auto-flow: column; column-gap: 64px; }
   .menu nav a { font-size: 34px; }
