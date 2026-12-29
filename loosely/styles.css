@@ -1,7 +1,9 @@
 @font-face { font-family: Sansita; src: url(fonts/sansita.woff2) format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
 @font-face { font-family: Roboto; src: url(fonts/roboto.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
-:root { --ink: #111; --red: #e30b00; --grey: #6a6a6a; --gutter: clamp(16px, 5.55vw, 120px); --ease: cubic-bezier(.2, .7, .2, 1); }
+:root { --ink: #111; --red: #e30b00; --grey: #6a6a6a; --gutter: clamp(16px, 5.55vw, 120px); --ease: cubic-bezier(.2, .7, .2, 1);
+  /* One height for every full-width banner */
+  --banner: clamp(480px, 53.5vw, min(1040px, 100svh - 30px)); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 Roboto, Arial, sans-serif; }
@@ -39,8 +41,7 @@ h1, h2, .logo, .footer-logo { font-family: Sansita, Georgia, serif; font-weight:
 @keyframes bump { 35% { transform: scale(1.35); background: var(--red); } }
 
 /* Big photo banners */
-.hero { position: relative; height: clamp(520px, 53.5vw, 1040px); max-height: calc(100svh - 30px); min-height: 480px; overflow: hidden; color: #fff; }
-.sale { max-height: 100svh; }
+.hero { position: relative; height: var(--banner); overflow: hidden; color: #fff; }
 .hero picture { position: absolute; inset: 0; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / .25) 38%, transparent 62%); }
 .hero-text { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(32px, 4vw, 72px); }
@@ -72,8 +73,7 @@ h1, h2, .logo, .footer-logo { font-family: Sansita, Georgia, serif; font-weight:
 
 /* Category tiles */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; }
-.tile { position: relative; height: clamp(420px, 41.7vw, 820px); overflow: hidden; color: #fff; }
-.tiles-tall .tile { height: clamp(460px, 55.5vw, 1060px); }
+.tile { position: relative; height: var(--banner); overflow: hidden; color: #fff; }
 .tile img { transition: scale 1s var(--ease); }
 .tile::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(0 0 0 / .6), transparent); }
 .tile-text { position: absolute; z-index: 1; left: var(--gutter); bottom: clamp(24px, 2.6vw, 44px); display: grid; justify-items: start; gap: 14px; }
@@ -93,7 +93,7 @@ h1, h2, .logo, .footer-logo { font-family: Sansita, Georgia, serif; font-weight:
 .look-count { position: absolute; right: 0; bottom: 0; padding: 8px 14px; background: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
 
 /* Collaboration */
-.collab { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: clamp(520px, 55.5vw, 1060px); overflow: hidden; color: #fff; text-align: center; }
+.collab { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: var(--banner); overflow: hidden; color: #fff; text-align: center; }
 .collab img { min-height: 0; }
 .collab::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .42); }
 .collab-text { position: absolute; z-index: 1; inset: 0; display: grid; align-content: center; justify-items: center; padding: 20px var(--gutter); }
@@ -161,7 +161,7 @@ dialog { border: 0; color: var(--ink); }
   .cards { grid-template-columns: 1fr 1fr; gap: 26px 10px; }
   .card h3 { font-size: 15px; }
   .tiles { grid-template-columns: 1fr; }
-  .tile, .tiles-tall .tile { height: 108vw; max-height: 560px; }
+  .tile { height: 108vw; max-height: 560px; }
   .tile + .tile .tile-text { left: var(--gutter); }
   .look { display: flex; flex-direction: column-reverse; padding: 0 0 56px; }
   .look-items { padding-inline: var(--gutter); }
