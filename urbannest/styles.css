@@ -83,11 +83,11 @@ h2.fade-text { width: fit-content; }
 .about-photo { aspect-ratio: 440/394; overflow: hidden; }
 .about-text { display: flex; flex-direction: column; align-items: flex-start; }
 .about-text > p { font: 500 clamp(20px, 1.96vw, 38px)/1.38 var(--title); text-wrap: pretty; letter-spacing: -.01em; margin-bottom: clamp(24px, 2.6vw, 44px); }
-.about-text .fade-text { background-image: linear-gradient(90deg, var(--ink) 50%, #85888e); }
 .stats { display: flex; margin-top: auto; padding-top: 40px; }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-right: clamp(24px, 4.2vw, 80px); }
 .stats div + div { padding-left: clamp(18px, 2.3vw, 44px); border-left: 1.5px solid #a9acb2; }
 .stats dd { margin: 0 0 14px; font: 600 clamp(36px, 4vw, 76px)/1 var(--title); }
+
 .stats dt { max-width: 6.2em; color: #3b3d42; line-height: 1.45; }
 
 /* section heads */
@@ -173,7 +173,9 @@ form .btn { width: 100%; }
 .faq details p { max-width: 38em; padding-bottom: 24px; color: #3b3d42; }
 
 /* call to action */
-.cta { position: relative; display: grid; place-content: center; justify-items: center; gap: 22px; min-height: clamp(380px, 39.4vw, 760px); margin: var(--space) var(--gutter) 0; padding: 40px 24px; color: #fff; text-align: center; overflow: hidden; }
+/* the photo starts narrow, widens to fill the screen as it arrives (script.js sets --side), and holds there for a moment */
+.cta-stage { height: 135svh; min-height: 520px; margin-top: var(--space); }
+.cta { position: sticky; top: 0; display: grid; place-content: center; justify-items: center; gap: 22px; height: 100svh; min-height: 380px; padding: 40px 24px; color: #fff; text-align: center; overflow: hidden; clip-path: inset(0 var(--side, 0px)); }
 .cta img { position: absolute; inset: 0; }
 .cta::after { content: ""; position: absolute; inset: 0; background: rgb(14 18 26/.42); }
 .cta h2, .cta .btn { position: relative; z-index: 1; }
@@ -216,6 +218,18 @@ dialog .field { margin: 18px 0; }
 .js .rise { opacity: 0; translate: 0 26px; transition: opacity .8s var(--ease), translate .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .js .rise.is-in { opacity: 1; translate: none; }
 
+/* service and home cards: the photo uncovers from the bottom up while it settles, then the white box follows */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { --wait: calc(var(--i, 0) * 150ms); clip-path: inset(0); transition: clip-path 1.2s cubic-bezier(.65, 0, .15, 1) var(--wait); }
+  .js .reveal > img { transition: scale 1.4s var(--ease); }
+  .js .reveal > div { transition: opacity .7s var(--ease), translate .9s var(--ease); transition-delay: calc(var(--wait) + .65s); }
+  .js .reveal > .tag, .js .reveal > .heart { transition: opacity .6s calc(var(--wait) + .8s), scale .25s var(--ease); }
+  .js .reveal:not(.is-in) { clip-path: inset(100% 0 0 0); }
+  .js .reveal:not(.is-in) > img { scale: 1.16; }
+  .js .reveal:not(.is-in) > div { opacity: 0; translate: 0 34px; }
+  .js .reveal:not(.is-in) > .tag, .js .reveal:not(.is-in) > .heart { opacity: 0; }
+}
+
 /* parallax: these photos are taller than their frames, and script.js slides them up inside as the page scrolls */
 .hero-photo picture { display: block; height: 100%; }
 @media (prefers-reduced-motion: no-preference) {
@@ -248,6 +262,7 @@ dialog .field { margin: 18px 0; }
   .menu-btn { display: grid; }
   .about, .faq { grid-template-columns: 1fr; }
   .services { grid-template-columns: 1fr; }
+  .service { --i: 0 !important; }
   .service { min-height: 0; aspect-ratio: 2/1; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -255,7 +270,7 @@ dialog .field { margin: 18px 0; }
   h2 br, h1 br { display: none; }
   .head { flex-direction: column; align-items: flex-start; }
   .homes { grid-template-columns: 1fr; }
-  .home { aspect-ratio: 5/6; }
+  .home { --i: 0 !important; aspect-ratio: 5/6; }
   .service { aspect-ratio: 10/9; }
   .team { grid-template-columns: 1fr; gap: 40px; }
   .result { width: 100%; margin: 0; }

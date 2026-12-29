@@ -15,11 +15,67 @@
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px' });
-  $$('.rise').forEach((el) => seen.observe(el));
+  $$('.rise, .reveal').forEach((el) => seen.observe(el));
+
+  // numbers count up once, when they come into view
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const counted = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    counted.disconnect();
+    if (calm.matches) return;
+    $$('.stats dd').forEach((el) => {
+      const end = +el.textContent;
+      el.style.minWidth = `${el.offsetWidth}px`;
+      const start = performance.now();
+      const tick = () => {
+        const t = Math.min(1, (performance.now() - start) / 1800);
+        el.textContent = Math.round(end * (1 - (1 - t) ** 4));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      tick();
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  counted.observe($('.stats'));
+
+  // the about text is split into words, so each one can fill in on its own
+  const fill = $('.fill');
+  const words = [];
+  for (const node of [...fill.childNodes]) {
+    if (node.nodeType !== 3) { words.push(node); continue; }
+    node.replaceWith(...node.data.split(/(\s+)/).filter(Boolean).map((part) => {
+      if (!part.trim()) return part;
+      const word = document.createElement('span');
+      word.textContent = part;
+      words.push(word);
+      return word;
+    }));
+  }
 
   // parallax: each photo slides up inside its frame between entering and leaving the screen, easing towards the scroll position
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const frames = $$('.hero-photo, .about-photo, .service, .home, .cta').map((frame) => ({ frame, img: $('img', frame), at: null }));
+  // these follow the scroll in the same way: goal says how far along we are (0 to 1), draw shows it
+  const cta = $('.cta');
+  let filled = 0;
+  const scrubs = [
+    {
+      at: null,
+      goal: () => {
+        const { top, height } = fill.getBoundingClientRect();
+        filled = Math.max(filled, Math.min(1, (innerHeight * .86 - top) / (innerHeight * .34 + height * .6)));
+        return filled;
+      },
+      draw: (v) => words.forEach((w, i) => { w.style.opacity = (.16 + .84 * Math.max(0, Math.min(1, (v * (words.length + 5) - i) / 5))).toFixed(3); }),
+    },
+    {
+      at: null,
+      goal: () => Math.max(0, Math.min(1, 1 - (cta.parentNode.getBoundingClientRect().top / innerHeight) / .9)),
+      draw: (v) => {
+        const left = (1 - v) ** 1.3;
+        cta.style.setProperty('--side', `${(left * Math.min(innerWidth * .17, 300)).toFixed(1)}px`);
+        $('img', cta).style.scale = (1 + left * .14).toFixed(4);
+      },
+    },
+  ];
   let time = 0;
   let moving = false;
   const drift = (now) => {
@@ -35,6 +91,12 @@
       return f.at * (f.img.offsetHeight - height);
     });
     frames.forEach((f, i) => { f.img.style.translate = calm.matches ? '' : `0 ${(-shifts[i]).toFixed(2)}px`; });
+    scrubs.forEach((s) => {
+      const goal = calm.matches ? 1 : s.goal();
+      s.at = s.at === null || Math.abs(goal - s.at) < .0004 ? goal : s.at + (goal - s.at) * step;
+      if (s.at !== goal) moving = true;
+      s.draw(s.at);
+    });
     if (moving) requestAnimationFrame(drift);
   };
   const startDrift = () => {
