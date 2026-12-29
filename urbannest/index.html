@@ -7,7 +7,17 @@
 <meta name="description" content="Buy, sell, rent or invest with UrbanNest. Browse homes in prime locations, book a call with an expert or get a free home valuation.">
 <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+{
+  // "intro" keeps the page back while the photo opens full screen; script.js takes it off (and so does the timer, if anything goes wrong)
+  const root = document.documentElement;
+  root.classList.add('js');
+  if (/^(#top)?$/.test(location.hash) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('intro');
+    setTimeout(() => root.classList.remove('intro'), 7000);
+  }
+}
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,9 +45,9 @@
 
 <main id="main">
   <section class="hero wrap">
-    <h1 class="rise">Find Your Perfect Property<br> with Confidence</h1>
-    <p class="rise" style="--i:1">Whether you’re buying, selling, or investing, we make finding the right property simple. Explore premium homes, apartments, commercial spaces, and investment opportunities with expert guidance every step of the way.</p>
-    <div class="hero-photo"><picture><source media="(max-width: 600px)" srcset="images/hero-small.webp"><img src="images/hero.webp" width="2400" height="1020" alt="Black and timber house around a tall gum tree, with a green lawn" fetchpriority="high"></picture></div>
+    <h1><span class="line"><span>Find Your Perfect Property</span></span> <span class="line"><span>with Confidence</span></span></h1>
+    <p>Whether you’re buying, selling, or investing, we make finding the right property simple. Explore premium homes, apartments, commercial spaces, and investment opportunities with expert guidance every step of the way.</p>
+    <div class="hero-photo"><picture><source media="(max-width: 600px)" srcset="images/hero-small.webp"><img src="images/hero.webp" width="2400" height="1600" alt="Black and timber house around a tall gum tree, with a green lawn" fetchpriority="high"></picture></div>
     <form class="search" aria-label="Search properties">
       <div class="field"><label for="words">Looking for</label><input id="words" name="words" placeholder="What are you looking for?" autocomplete="off"></div>
       <div class="field"><label for="type">Type</label><select id="type" name="type"><option value="">Property type</option><option value="house">House</option><option value="loft">Loft</option><option value="villa">Villa</option></select></div>

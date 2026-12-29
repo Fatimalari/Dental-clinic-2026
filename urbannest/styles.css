@@ -40,7 +40,7 @@ h2.fade-text { width: fit-content; }
 .btn-line { background: #fff; color: var(--blue); }
 
 /* header */
-.header { position: sticky; z-index: 10; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 18px var(--gutter); background: #fff; border-bottom: 1px solid #eceef1; transition: translate .45s var(--ease); }
+.header { position: sticky; z-index: 10; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 18px var(--gutter); background: #fff; border-bottom: 1px solid #eceef1; transition: translate .45s var(--ease), opacity .6s; }
 .header.is-hidden:not(:focus-within) { translate: 0 -101%; }
 .logo { display: inline-flex; align-items: flex-end; gap: 0; justify-self: start; color: var(--blue); }
 .logo svg { width: 66px; height: 38px; }
@@ -62,6 +62,21 @@ h2.fade-text { width: fit-content; }
 .field select { appearance: none; padding-right: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231b1b1d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E") right 12px center/18px no-repeat; }
 .field input:focus, .field select:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 0; }
 .field input::placeholder, .field select:has(option[value=""]:checked) { color: #6c7077; }
+
+/* opening: the photo fills the screen, settles into its place, then the menu, headline, text and search come in */
+.line { display: block; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; }
+.line > span { display: block; }
+.js .line > span { transition: translate 1s var(--ease); }
+.js .line + .line > span { transition-delay: .1s; }
+.js .hero > p, .js .search { transition: opacity .8s var(--ease), translate .8s var(--ease); transition-delay: .25s; }
+.js .search { transition-delay: .4s; }
+.js .about { transition: opacity .8s; }
+.intro .line > span { translate: 0 115%; }
+.intro .hero > p, .intro .search { opacity: 0; translate: 0 26px; }
+.intro .header { opacity: 0; translate: 0 -40%; }
+.intro .hero-photo, .intro .about { opacity: 0; }
+.opening { position: absolute; z-index: 30; top: 0; left: 0; pointer-events: none; }
+.opening img { position: absolute; max-width: none; transform-origin: 0 0; will-change: transform; }
 
 /* about */
 .about { display: grid; grid-template-columns: 43fr 52fr; gap: clamp(28px, 4.8vw, 92px); padding-top: clamp(40px, 3.6vw, 72px); }

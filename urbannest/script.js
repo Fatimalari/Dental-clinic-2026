@@ -48,6 +48,61 @@
   calm.addEventListener('change', startDrift);
   startDrift();
 
+  // opening: a copy of the hero photo fills the screen, then shrinks exactly onto the real one
+  const root = document.documentElement;
+  const reveal = () => root.classList.remove('intro');
+  const open = async () => {
+    const frame = $('.hero-photo');
+    const photo = $('img', frame);
+    await photo.decode();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (scrollY > 4 || !root.classList.contains('intro')) return;
+
+    const W = root.clientWidth;
+    const H = innerHeight;
+    const ratio = photo.naturalWidth / photo.naturalHeight;
+    // where a photo that covers this box really sits
+    const cover = (x, y, w, h) => {
+      const width = Math.max(w, h * ratio);
+      return { width, x: x + (w - width) / 2, y: y + (h - width / ratio) / 2 };
+    };
+    const f = frame.getBoundingClientRect();
+    const p = photo.getBoundingClientRect();
+    const from = cover(0, 0, W, H);
+    const to = cover(p.left, p.top, p.width, p.height);
+
+    const box = document.createElement('div');
+    const copy = new Image();
+    box.className = 'opening';
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = `width:${W}px;height:${H}px`;
+    copy.alt = '';
+    copy.src = photo.currentSrc;
+    copy.style.cssText = `width:${from.width}px;height:${from.width / ratio}px`;
+    box.append(copy);
+    await copy.decode();
+    document.body.append(box);
+
+    const time = { duration: 1400, delay: 900, easing: 'cubic-bezier(.76, 0, .2, 1)', fill: 'both' };
+    const moves = [
+      box.animate({ clipPath: ['inset(0px 0px 0px 0px)', `inset(${f.top}px ${W - f.right}px ${H - f.bottom}px ${f.left}px)`] }, time),
+      copy.animate({ transform: [`translate(${from.x}px, ${from.y}px) scale(1)`, `translate(${to.x}px, ${to.y}px) scale(${to.width / from.width})`] }, time),
+      box.animate([], { duration: 2050 }), // the text starts just before the photo lands
+    ];
+    moves[2].finished.then(reveal);
+    // anyone in a hurry can scroll, tap or press a key to speed it up
+    const hurry = () => moves.forEach((m) => { m.playbackRate = 3.5; });
+    const finish = () => moves.forEach((m) => m.finish());
+    const early = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    early.forEach((e) => addEventListener(e, hurry, { passive: true }));
+    addEventListener('resize', finish);
+    await Promise.all(moves.map((m) => m.finished));
+    early.forEach((e) => removeEventListener(e, hurry));
+    removeEventListener('resize', finish);
+    requestAnimationFrame(() => box.remove());
+  };
+  if (root.classList.contains('intro')) open().catch(() => $('.opening')?.remove()).finally(reveal);
+
   // dialogs
   $$('[data-open]').forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault();
