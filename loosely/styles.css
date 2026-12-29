@@ -31,7 +31,6 @@ h1, h2, .logo, .footer-logo { font-family: Sansita, Georgia, serif; font-weight:
 .header.is-hidden:not(:has(:focus-visible)) { translate: 0 -100%; }
 .logo { font-size: 38px; line-height: 1; }
 .header nav { display: flex; gap: clamp(20px, 2.2vw, 32px); font-size: 15px; font-weight: 500; white-space: nowrap; }
-.header nav > a:last-child { color: #d40a00; }
 .header nav > :is(a, button) { padding-block: 10px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1.5px no-repeat; transition: background-size .3s var(--ease); }
 .header-end { justify-self: end; display: flex; gap: 4px; margin-right: -10px; }
 .header-end > * { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
