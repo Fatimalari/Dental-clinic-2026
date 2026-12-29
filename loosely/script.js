@@ -150,8 +150,7 @@ document.addEventListener('click', (event) => {
   } else if (button.matches('.swatches button')) {
     const { color } = button.dataset;
     $$('.swatches button', card).forEach((other) => other.setAttribute('aria-pressed', other === button));
-    const worn = $('.worn', card);
-    if (worn) worn.hidden = worn.dataset.color !== color;
+    $$('.worn', card).forEach((worn) => { worn.hidden = worn.dataset.color !== color; });
     const photo = $('.card-photo img', card);
     const next = new Image();
     next.src = `images/${id}-${color}.webp`;
