@@ -3,7 +3,7 @@
 
 :root { --ink: #111; --red: #e30b00; --grey: #6a6a6a; --gutter: clamp(16px, 5.55vw, 120px); --ease: cubic-bezier(.2, .7, .2, 1);
   /* One height for every full-width banner */
-  --banner: clamp(480px, 53.5vw, min(1040px, 100svh - 30px)); }
+  --banner: clamp(480px, 53.5vw, min(1040px, 100svh - 94px)); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 Roboto, Arial, sans-serif; }
@@ -26,9 +26,9 @@ h1, h2, .logo, .footer-logo { font-family: Sansita, Georgia, serif; font-weight:
 .ticker:hover .ticker-track { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
-/* Header sits on the hero photo, then turns white */
-.header { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: auto 1fr auto; gap: 44px; align-items: center; height: 64px; margin-bottom: -64px; padding-inline: var(--gutter); transition: background-color .3s, translate .4s var(--ease); }
-.header.is-solid { background: #fff; }
+/* White header. The menu sits in the centre; body.menu-right moves it beside the bag */
+.header { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; gap: 44px; align-items: center; height: 64px; background: #fff; padding-inline: var(--gutter); transition: translate .4s var(--ease); }
+.menu-right .header { grid-template-columns: 1fr auto auto; }
 .header.is-hidden:not(:has(:focus-visible)) { translate: 0 -100%; }
 .logo { justify-self: start; font-size: 30px; line-height: 1; }
 .header nav { display: flex; gap: 32px; font-size: 15px; font-weight: 500; }
@@ -169,7 +169,7 @@ dialog { border: 0; color: var(--ink); }
   .signup { max-width: 520px; }
   .footer-bar .pay { flex-basis: 100%; margin-left: 0; }
   .header nav { display: none; }
-  .header { grid-template-columns: 1fr auto; }
+  .header, .menu-right .header { grid-template-columns: 1fr auto; }
   .menu-open { display: block; }
   .card-row { flex-direction: column; gap: 4px; }
   .swatches { order: 1; margin-left: -4px; }

@@ -1,13 +1,11 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-// Header: see-through over the hero, white after it, hidden while scrolling down.
+// Header: hidden while scrolling down, back when scrolling up.
 const header = $('.header');
-const hero = $('.hero');
 let lastY = scrollY;
 function onScroll() {
   const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
-  header.classList.toggle('is-solid', y > hero.offsetTop + hero.offsetHeight - 64 || (y > 40 && y < lastY));
   if (Math.abs(y - lastY) < 6) return;
   header.classList.toggle('is-hidden', y > lastY && y > 120);
   lastY = y;
@@ -94,7 +92,6 @@ document.addEventListener('click', (event) => {
     items.set(key, item);
     drawBag();
     header.classList.remove('is-hidden');
-    header.classList.add('is-solid');
     const open = $('.bag-open');
     open.classList.remove('is-bumped');
     void open.offsetWidth;
