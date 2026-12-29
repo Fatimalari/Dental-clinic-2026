@@ -68,7 +68,7 @@
     },
     {
       at: null,
-      goal: () => Math.max(0, Math.min(1, 1 - (cta.parentNode.getBoundingClientRect().top / innerHeight) / .9)),
+      goal: () => Math.max(0, Math.min(1, (.95 - cta.getBoundingClientRect().top / innerHeight) / .6)),
       draw: (v) => {
         const left = (1 - v) ** 1.3;
         cta.style.setProperty('--side', `${(left * Math.min(innerWidth * .17, 300)).toFixed(1)}px`);
