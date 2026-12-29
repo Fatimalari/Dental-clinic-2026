@@ -189,6 +189,62 @@ function showLook(step) {
 $('.look-prev').addEventListener('click', () => showLook(-1));
 $('.look-next').addEventListener('click', () => showLook(1));
 
+// Version B: the menu opens with pictures on hover, tap or Enter
+const words = $$('.header nav > button');
+let timer;
+let openedAt = 0;
+function openMega(word) {
+  clearTimeout(timer);
+  openedAt = scrollY;
+  words.forEach((other) => {
+    other.setAttribute('aria-expanded', other === word);
+    other.nextElementSibling.classList.toggle('is-open', other === word);
+  });
+}
+words.forEach((word) => {
+  [word, word.nextElementSibling].forEach((el) => {
+    el.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      timer = setTimeout(openMega, 90, word);
+    });
+    el.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      timer = setTimeout(openMega, 220);
+    });
+  });
+  word.addEventListener('click', (event) => {
+    const isOpen = word.getAttribute('aria-expanded') === 'true';
+    openMega(isOpen && event.pointerType !== 'mouse' ? undefined : word);
+  });
+});
+if (words.length) {
+  const isOpen = () => $('.mega.is-open');
+  addEventListener('scroll', () => { if (isOpen() && Math.abs(scrollY - openedAt) > 40) openMega(); }, { passive: true });
+  addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    const word = isOpen().previousElementSibling;
+    if (isOpen().contains(document.activeElement)) word.focus();
+    openMega();
+  });
+  document.addEventListener('pointerdown', (event) => { if (isOpen() && !event.target.closest('.header nav')) openMega(); });
+  $('.header nav').addEventListener('focusout', (event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) openMega(); });
+  $$('.mega a').forEach((link) => link.addEventListener('click', (event) => {
+    openMega();
+    const { find, color, look: number } = link.dataset;
+    if (number) showLook(Number(number) - look);
+    if (!find) return;
+    event.preventDefault();
+    const card = $(`.card[data-id="${find}"]`);
+    if (color && colorOf(card) !== color) $(`[data-color="${color}"]`, card).click();
+    card.scrollIntoView({ block: 'center' });
+    const title = $('h3', card);
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }));
+}
+
 // Footer: these pages do not exist yet, so their links stay put.
 $$('[data-soon]').forEach((link) => link.addEventListener('click', (event) => event.preventDefault()));
 
