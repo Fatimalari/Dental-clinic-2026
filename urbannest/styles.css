@@ -201,6 +201,12 @@ dialog .field { margin: 18px 0; }
 .js .rise { opacity: 0; translate: 0 26px; transition: opacity .8s var(--ease), translate .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .js .rise.is-in { opacity: 1; translate: none; }
 
+/* parallax: these photos are taller than their frames, and script.js slides them up inside as the page scrolls */
+.hero-photo picture { display: block; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-photo img, .js .about-photo img, .js .service img, .js .home > img, .js .cta img { height: 118%; will-change: translate; }
+}
+
 @media (hover: hover) {
   .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
   .btn-line:hover { background: var(--blue); border-color: var(--blue); }

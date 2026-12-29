@@ -17,6 +17,37 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   $$('.rise').forEach((el) => seen.observe(el));
 
+  // parallax: each photo slides up inside its frame between entering and leaving the screen, easing towards the scroll position
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const frames = $$('.hero-photo, .about-photo, .service, .home, .cta').map((frame) => ({ frame, img: $('img', frame), at: null }));
+  let time = 0;
+  let moving = false;
+  const drift = (now) => {
+    const step = 1 - Math.exp(-Math.max(0, Math.min(now - time, 50)) / 110);
+    time = now;
+    moving = false;
+    const shifts = frames.map((f) => {
+      const { top, height } = f.frame.getBoundingClientRect();
+      const goal = Math.max(0, Math.min(1, (innerHeight - top) / (innerHeight + height)));
+      const seenNow = height && top < innerHeight && top + height > 0;
+      f.at = f.at === null || !seenNow || Math.abs(goal - f.at) < .0004 ? goal : f.at + (goal - f.at) * step;
+      if (f.at !== goal) moving = true;
+      return f.at * (f.img.offsetHeight - height);
+    });
+    frames.forEach((f, i) => { f.img.style.translate = calm.matches ? '' : `0 ${(-shifts[i]).toFixed(2)}px`; });
+    if (moving) requestAnimationFrame(drift);
+  };
+  const startDrift = () => {
+    if (moving) return;
+    moving = true;
+    time = performance.now();
+    requestAnimationFrame(drift);
+  };
+  addEventListener('scroll', startDrift, { passive: true });
+  addEventListener('resize', startDrift);
+  calm.addEventListener('change', startDrift);
+  startDrift();
+
   // dialogs
   $$('[data-open]').forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault();
@@ -49,6 +80,7 @@
     }
     $('.result').textContent = n === 1 ? '1 property' : `${n} properties`;
     $('.none').hidden = n > 0;
+    startDrift();
   };
   const pick = (deal) => tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.deal === deal));
   tabs.forEach((t) => t.addEventListener('click', () => { pick(t.dataset.deal); show(); }));
