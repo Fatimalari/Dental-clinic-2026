@@ -150,6 +150,8 @@ document.addEventListener('click', (event) => {
   } else if (button.matches('.swatches button')) {
     const { color } = button.dataset;
     $$('.swatches button', card).forEach((other) => other.setAttribute('aria-pressed', other === button));
+    const worn = $('.worn', card);
+    if (worn) worn.hidden = worn.dataset.color !== color;
     const photo = $('.card-photo img', card);
     const next = new Image();
     next.src = `images/${id}-${color}.webp`;
@@ -168,6 +170,11 @@ document.addEventListener('click', (event) => {
     setTimeout(() => { label.textContent = 'Add to bag'; }, 1300);
   }
 });
+
+// Phones have no hover: tap the photo to see it worn, tap again to go back
+$$('.card-photo').forEach((photo) => photo.addEventListener('click', (event) => {
+  if (matchMedia('(hover: none)').matches && !event.target.closest('button')) photo.classList.toggle('show-worn');
+}));
 
 // Shop the look
 const photos = $$('.look-photos img');
