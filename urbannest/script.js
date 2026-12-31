@@ -11,6 +11,11 @@
     last = scrollY;
   }, { passive: true });
 
+  // a jump to the listings fills the window with them, so the header steps aside once it lands
+  addEventListener('scrollend', () => {
+    if (Math.abs($('#listings .head').getBoundingClientRect().top - 28) < 4) header.classList.add('is-hidden');
+  });
+
   // text rise
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
